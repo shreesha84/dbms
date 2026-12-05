@@ -150,6 +150,7 @@ def test_end_to_end_dfd_workflow_and_post_migration_guard():
         req_id = conn.execute("SELECT fn_send_verification_request(%s)", (form_id,)).fetchone()[0]
         conn.execute("SELECT fn_record_verification(%s, true, 'Verified at doorstep')", (req_id,))
         assert conn.execute("SELECT status FROM voter WHERE epic = %s", (epic,)).fetchone()[0] == "VERIFIED"
+        assert conn.execute("SELECT acceptability FROM voter WHERE epic = %s", (epic,)).fetchone()[0] == "ACCEPTABLE"
 
         # 4.0 Record Migration -> 5.0 Apply Roll Update
         conn.execute("SELECT fn_record_migration(%s, 'Old-1', 'New-99')", (epic,))
@@ -260,5 +261,46 @@ def test_database_role_permissions():
             with conn.transaction():
                 conn.execute("SET LOCAL ROLE blo_role")
                 conn.execute("SELECT fn_apply_roll_update()")
+
+        conn.rollback()
+
+
+@dbtest
+def test_rejection_sets_unacceptable_and_creates_voter_notification():
+    with psycopg.connect(DSN) as conn:
+        conn.execute("INSERT INTO part VALUES (105, 174, 'Notify Booth') ON CONFLICT DO NOTHING")
+        conn.execute("INSERT INTO section VALUES (105, 1, 'Notify Section') ON CONFLICT DO NOTHING")
+        blo_id = conn.execute(
+            "INSERT INTO blo(username, full_name, part_no) VALUES ('notify-blo', 'Notify BLO', 105) "
+            "ON CONFLICT (username) DO UPDATE SET active = true RETURNING blo_id"
+        ).fetchone()[0]
+        epic = "NTF0000001"
+        conn.execute(
+            "INSERT INTO voter(epic, part_no, section_no, serial_no, name, relation_type, house_no, age, gender, assigned_blo_id) "
+            "VALUES (%s, 105, 1, 1, 'Notify Voter', 'Others', 'N-1', 40, 'M', %s) ON CONFLICT DO NOTHING",
+            (epic, blo_id),
+        )
+        form_id = conn.execute(
+            "SELECT fn_submit_form(%s, %s::jsonb)",
+            (epic, '{"name":"Wrong Name","age":40,"house_no":"N-1"}'),
+        ).fetchone()[0]
+        assert conn.execute("SELECT fn_validate_form(%s)", (form_id,)).fetchone()[0] == "VALID"
+        req_id = conn.execute("SELECT fn_send_verification_request(%s)", (form_id,)).fetchone()[0]
+
+        conn.execute(
+            "SELECT fn_record_verification(%s, false, '[AI Decision Tree — UNACCEPTABLE] Name mismatch')",
+            (req_id,),
+        )
+        row = conn.execute("SELECT status, acceptability FROM voter WHERE epic = %s", (epic,)).fetchone()
+        assert row == ("REJECTED", "UNACCEPTABLE")
+
+        notif = conn.execute(
+            "SELECT title, message, is_read FROM voter_notification WHERE epic = %s AND request_id = %s",
+            (epic, req_id),
+        ).fetchone()
+        assert notif is not None
+        assert notif[0] == "Verification Rejected"
+        assert "Name mismatch" in notif[1]
+        assert notif[2] is False
 
         conn.rollback()

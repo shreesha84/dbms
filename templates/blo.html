@@ -1,6 +1,29 @@
 {% extends 'base.html' %}
 {% block body %}
-<h1 class="h3 mb-3">BLO Dashboard — {{ blo.full_name if blo else user.username }}</h1>
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+  <h1 class="h3 m-0">BLO Dashboard — {{ blo.full_name if blo else user.username }}</h1>
+  <div class="d-flex align-items-center gap-2">
+    <span class="small text-muted fw-semibold">Verification Mode:</span>
+    <form method="post" action="/blo/mode" class="btn-group btn-group-sm" role="group" aria-label="Verification Mode">
+      <button
+        type="submit"
+        name="mode"
+        value="manual"
+        class="btn {% if not ai_mode %}btn-primary{% else %}btn-outline-primary{% endif %}"
+      >
+        Manual Mode
+      </button>
+      <button
+        type="submit"
+        name="mode"
+        value="ai"
+        class="btn {% if ai_mode %}btn-success{% else %}btn-outline-success{% endif %}"
+      >
+        AI Mode (Decision Tree)
+      </button>
+    </form>
+  </div>
+</div>
 
 {% if blo %}
 <div class="card mb-4 shadow-sm">
@@ -10,37 +33,105 @@
       Part <strong>{{ blo.part_no }}</strong> — {{ blo.booth_name }}
       (Assembly Constituency {{ blo.assembly_constituency }}) |
       Assigned Voters: <strong>{{ rows | length }}</strong> |
-      Open Verification Requests: <strong>{{ requests | length }}</strong>
+      Open Verification Requests: <strong>{{ requests | length }}</strong> |
+      Active Mode:
+      {% if ai_mode %}
+        <span class="badge bg-success">AI Mode (Decision Tree)</span>
+      {% else %}
+        <span class="badge bg-primary">Manual Mode (BLO Review)</span>
+      {% endif %}
     </p>
+  </div>
+</div>
+{% endif %}
+
+{% if ai_mode %}
+<div class="card border-success mb-4 shadow-sm">
+  <div class="card-body">
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
+      <div>
+        <h2 class="h5 text-success mb-1">AI Mode — Decision Tree Auto-Verification</h2>
+        <p class="text-muted small mb-0">
+          New valid enumeration forms are automatically accepted or rejected using the Decision Tree classifier.
+          Rejected candidates automatically receive a notification on their voter profile.
+        </p>
+      </div>
+      <form method="post" action="/blo/ai/run" class="m-0">
+        <button class="btn btn-success btn-sm" {% if not requests %}disabled{% endif %}>
+          Run AI Auto-Review on Open Requests ({{ requests | length }})
+        </button>
+      </form>
+    </div>
+    <details class="mt-2">
+      <summary class="small text-success fw-semibold" style="cursor: pointer;">
+        View Decision Tree Acceptability Criteria &amp; Model Rules
+      </summary>
+      <ul class="small mt-2 mb-2">
+        {% for item in criteria %}
+          <li>{{ item }}</li>
+        {% endfor %}
+      </ul>
+      <pre class="bg-light border rounded p-2 small mb-0">{{ tree_rules }}</pre>
+    </details>
   </div>
 </div>
 {% endif %}
 
 <h2 class="h5">2.2 / 2.3 Open Field Verification Requests</h2>
 {% for r in requests %}
-  <form method="post" action="/blo/verification/{{ r.request_id }}" class="card card-body gap-2 mb-3 shadow-sm">
-    <div class="d-flex justify-content-between">
-      <strong>Request #{{ r.request_id }} — EPIC {{ r.epic }} (Form #{{ r.form_id }})</strong>
-      <span class="text-muted small">Current roll: {{ r.current_name }}, House {{ r.current_house_no or 'N/A' }}</span>
-    </div>
-    <div class="small text-muted">
-      Submitted details: Name={{ r.payload.name }}, Age={{ r.payload.age }}, House={{ r.payload.house_no or 'N/A' }}
-    </div>
-    <div class="row g-2">
-      <div class="col-md-4">
-        <select name="verified" class="form-select">
-          <option value="true">Verified</option>
-          <option value="false">Rejected</option>
-        </select>
+  {% if ai_mode %}
+    <div class="card card-body gap-2 mb-3 shadow-sm border-success-subtle">
+      <div class="d-flex flex-wrap justify-content-between gap-2">
+        <strong>Request #{{ r.request_id }} — EPIC {{ r.epic }} (Form #{{ r.form_id }})</strong>
+        <span class="text-muted small">
+          Current roll: {{ r.current_name }}, Age {{ r.current_age }}, House {{ r.current_house_no or 'N/A' }}
+        </span>
       </div>
-      <div class="col-md-8">
-        <input name="field_report" class="form-control" placeholder="Field verification report / remarks" required>
+      <div class="small text-muted">
+        Submitted details: Name={{ r.payload.name }}, Age={{ r.payload.age }}, House={{ r.payload.house_no or 'N/A' }}
+      </div>
+      <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 pt-1">
+        <div class="small">
+          Decision Tree Prediction:
+          {% if r.ai_preview.acceptable %}
+            <span class="badge bg-success">ACCEPTABLE</span>
+          {% else %}
+            <span class="badge bg-danger">UNACCEPTABLE</span>
+          {% endif %}
+          <span class="text-muted ms-1">{{ r.ai_preview.reasons | join('; ') }}</span>
+        </div>
+        <form method="post" action="/blo/ai/evaluate/{{ r.request_id }}" class="m-0">
+          <button class="btn btn-outline-success btn-sm">Auto-Evaluate with AI</button>
+        </form>
       </div>
     </div>
-    <div>
-      <button class="btn btn-primary btn-sm">Submit Field Report</button>
-    </div>
-  </form>
+  {% else %}
+    <form method="post" action="/blo/verification/{{ r.request_id }}" class="card card-body gap-2 mb-3 shadow-sm">
+      <div class="d-flex flex-wrap justify-content-between gap-2">
+        <strong>Request #{{ r.request_id }} — EPIC {{ r.epic }} (Form #{{ r.form_id }})</strong>
+        <span class="text-muted small">
+          Current roll: {{ r.current_name }}, Age {{ r.current_age }}, House {{ r.current_house_no or 'N/A' }}
+        </span>
+      </div>
+      <div class="small text-muted">
+        Submitted details: Name={{ r.payload.name }}, Age={{ r.payload.age }}, House={{ r.payload.house_no or 'N/A' }}
+      </div>
+      <div class="row g-2">
+        <div class="col-md-4">
+          <select name="verified" class="form-select">
+            <option value="true">Verified (Acceptable)</option>
+            <option value="false">Rejected (Unacceptable — notifies voter)</option>
+          </select>
+        </div>
+        <div class="col-md-8">
+          <input name="field_report" class="form-control" placeholder="Field verification report / remarks" required>
+        </div>
+      </div>
+      <div>
+        <button class="btn btn-primary btn-sm">Submit Field Report</button>
+      </div>
+    </form>
+  {% endif %}
 {% else %}
   <p class="text-muted">No open verification requests right now.</p>
 {% endfor %}
@@ -57,6 +148,7 @@
         <th>House</th>
         <th>Age / Gender</th>
         <th>Status</th>
+        <th>Acceptability</th>
       </tr>
     </thead>
     <tbody>
@@ -69,9 +161,18 @@
           <td>{{ v.house_no }}</td>
           <td>{{ v.age }} / {{ v.gender }}</td>
           <td><span class="badge bg-secondary">{{ v.status }}</span></td>
+          <td>
+            {% if v.acceptability == 'ACCEPTABLE' %}
+              <span class="badge bg-success">ACCEPTABLE</span>
+            {% elif v.acceptability == 'UNACCEPTABLE' %}
+              <span class="badge bg-danger">UNACCEPTABLE</span>
+            {% else %}
+              <span class="badge bg-secondary">UNREVIEWED</span>
+            {% endif %}
+          </td>
         </tr>
       {% else %}
-        <tr><td colspan="7" class="text-muted">No voters assigned to you yet.</td></tr>
+        <tr><td colspan="8" class="text-muted">No voters assigned to you yet.</td></tr>
       {% endfor %}
     </tbody>
   </table>

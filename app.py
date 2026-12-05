@@ -20,6 +20,13 @@ from psycopg.rows import dict_row
 from psycopg.types.json import Jsonb
 from starlette.middleware.sessions import SessionMiddleware
 
+from acceptability_tree import (
+    AcceptabilityDecision,
+    CRITERIA_DESCRIPTIONS,
+    evaluate_voter_acceptability,
+    get_tree_rules_text,
+)
+
 DATABASE_URL = os.getenv("DATABASE_URL", "postgresql://sir:sir@localhost:5432/sir")
 pwd = CryptContext(schemes=["bcrypt"], deprecated="auto")
 
@@ -65,6 +72,30 @@ def _pg_message(exc: psycopg.Error) -> str:
     if diag and diag.message_primary:
         return diag.message_primary
     return str(exc).splitlines()[0]
+
+
+def _process_verification_with_ai(conn: psycopg.Connection, request_id: int) -> AcceptabilityDecision:
+    """Run the Decision Tree classifier on an OPEN verification request and record the outcome."""
+    row = conn.execute(
+        """
+        SELECT vr.request_id, vr.epic, ef.payload,
+               v.name, v.age, v.house_no, v.relation_name, v.status
+        FROM verification_request vr
+        JOIN enumeration_form ef ON ef.form_id = vr.form_id
+        JOIN voter v ON v.epic = vr.epic
+        WHERE vr.request_id = %s
+        """,
+        (request_id,),
+    ).fetchone()
+    if not row:
+        raise HTTPException(status_code=404, detail="Verification request not found")
+
+    decision = evaluate_voter_acceptability(row, row["payload"])
+    conn.execute(
+        "SELECT fn_record_verification(%s, %s, %s)",
+        (request_id, decision.acceptable, decision.report_text),
+    )
+    return decision
 
 
 @app.exception_handler(psycopg.OperationalError)
@@ -121,7 +152,7 @@ def voter_status(request: Request, epic: str):
     with db() as conn:
         voter = conn.execute(
             """
-            SELECT v.epic, v.name, v.status, v.part_no, v.section_no, v.updated_at,
+            SELECT v.epic, v.name, v.status, v.acceptability, v.part_no, v.section_no, v.updated_at,
                    p.name AS booth_name
             FROM voter v
             JOIN part p ON p.part_no = v.part_no
@@ -152,6 +183,7 @@ def voter_status(request: Request, epic: str):
             "category": "info",
             "message": (
                 f"{voter['name']} ({voter['epic']}) — Status: {voter['status']} | "
+                f"Acceptability: {voter['acceptability']} | "
                 f"Part {voter['part_no']} ({voter['booth_name']}), Section {voter['section_no']} | "
                 f"Last updated: {voter['updated_at']}"
             ),
@@ -229,6 +261,18 @@ def dashboard(request: Request):
                 """,
                 (user["voter_epic"],),
             ).fetchall()
+            notifications = conn.execute(
+                """
+                SELECT notification_id, request_id, title, message, is_read, created_at
+                FROM voter_notification
+                WHERE epic = %s
+                ORDER BY created_at DESC
+                LIMIT 20
+                """,
+                (user["voter_epic"],),
+            ).fetchall()
+
+        unread_count = sum(1 for n in notifications if not n["is_read"])
 
         return templates.TemplateResponse(
             request,
@@ -239,6 +283,8 @@ def dashboard(request: Request):
                 "voter": voter,
                 "forms": forms,
                 "migrations": migrations,
+                "notifications": notifications,
+                "unread_count": unread_count,
                 "flash": flash,
             },
         )
@@ -247,7 +293,7 @@ def dashboard(request: Request):
         with db() as conn:
             blo_info = conn.execute(
                 """
-                SELECT b.blo_id, b.username, b.full_name, b.part_no,
+                SELECT b.blo_id, b.username, b.full_name, b.part_no, b.ai_mode,
                        p.assembly_constituency, p.name AS booth_name
                 FROM blo b
                 JOIN part p ON p.part_no = b.part_no
@@ -267,7 +313,9 @@ def dashboard(request: Request):
             reqs = conn.execute(
                 """
                 SELECT vr.request_id, vr.form_id, vr.epic, vr.status, vr.created_at,
-                       ef.payload, v.name AS current_name, v.house_no AS current_house_no
+                       ef.payload, v.name AS current_name, v.age AS current_age,
+                       v.house_no AS current_house_no, v.relation_name,
+                       v.status AS current_status, v.acceptability
                 FROM verification_request vr
                 JOIN enumeration_form ef ON ef.form_id = vr.form_id
                 JOIN voter v ON v.epic = vr.epic
@@ -277,6 +325,18 @@ def dashboard(request: Request):
                 (user["blo_id"],),
             ).fetchall()
 
+        for r in reqs:
+            preview_voter = {
+                "name": r["current_name"],
+                "age": r["current_age"],
+                "house_no": r["current_house_no"],
+                "relation_name": r["relation_name"],
+                "status": r["current_status"],
+            }
+            r["ai_preview"] = evaluate_voter_acceptability(preview_voter, r["payload"])
+
+        ai_mode = bool(blo_info["ai_mode"]) if blo_info else False
+
         return templates.TemplateResponse(
             request,
             "blo.html",
@@ -284,6 +344,9 @@ def dashboard(request: Request):
                 "title": "BLO Dashboard — SIR Management",
                 "user": user,
                 "blo": blo_info,
+                "ai_mode": ai_mode,
+                "criteria": CRITERIA_DESCRIPTIONS,
+                "tree_rules": get_tree_rules_text(),
                 "rows": rows,
                 "requests": reqs,
                 "flash": flash,
@@ -353,10 +416,21 @@ def submit_form(
             if status == "VALID":
                 try:
                     with conn.transaction():
-                        conn.execute(
+                        req_id = conn.execute(
                             "SELECT fn_send_verification_request(%s) AS request_id",
                             (form_id,),
-                        )
+                        ).fetchone()["request_id"]
+                        blo_mode = conn.execute(
+                            """
+                            SELECT b.ai_mode
+                            FROM verification_request vr
+                            JOIN blo b ON b.blo_id = vr.blo_id
+                            WHERE vr.request_id = %s
+                            """,
+                            (req_id,),
+                        ).fetchone()
+                        if blo_mode and blo_mode["ai_mode"]:
+                            _process_verification_with_ai(conn, req_id)
                 except psycopg.Error as exc:
                     set_flash(
                         request,
@@ -380,7 +454,7 @@ def validate_view(request: Request, form_id: int):
         form_row = conn.execute(
             """
             SELECT ef.form_id, ef.epic, ef.status, ef.error_reason,
-                   vr.request_id, vr.status AS verification_status
+                   vr.request_id, vr.status AS verification_status, vr.field_report
             FROM enumeration_form ef
             LEFT JOIN verification_request vr ON vr.form_id = ef.form_id
             WHERE ef.form_id = %s
@@ -393,12 +467,28 @@ def validate_view(request: Request, form_id: int):
     status = form_row["status"]
     if status == "VALID":
         if form_row["request_id"]:
-            msg = (
-                f"Acknowledgement: Form #{form_id} passed validation and was sent to your "
-                f"assigned BLO (Verification Request #{form_row['request_id']}, "
-                f"status: {form_row['verification_status']})."
-            )
-            category = "success"
+            if form_row["verification_status"] == "VERIFIED":
+                msg = (
+                    f"Acknowledgement: Form #{form_id} was automatically verified "
+                    f"(Verification Request #{form_row['request_id']}). "
+                    f"Report: {form_row['field_report'] or 'Accepted'}"
+                )
+                category = "success"
+            elif form_row["verification_status"] == "REJECTED":
+                msg = (
+                    f"Form #{form_id} was rejected during verification "
+                    f"(Verification Request #{form_row['request_id']}). "
+                    f"Reason: {form_row['field_report'] or 'Unacceptable'}. "
+                    "A notification has been sent to your profile."
+                )
+                category = "danger"
+            else:
+                msg = (
+                    f"Acknowledgement: Form #{form_id} passed validation and was sent to your "
+                    f"assigned BLO (Verification Request #{form_row['request_id']}, "
+                    f"status: {form_row['verification_status']})."
+                )
+                category = "success"
         else:
             msg = (
                 flash["text"]
@@ -453,7 +543,125 @@ def migration(
     return RedirectResponse("/dashboard", status_code=303)
 
 
-# Process 2.3: BLO submits verification result & field report
+# Voter Notification Read Receipt
+@app.post("/voter/notifications/{notification_id}/read")
+def mark_notification_read(request: Request, notification_id: int):
+    user = require(request, "VOTER")
+    with db() as conn:
+        conn.execute(
+            """
+            UPDATE voter_notification
+            SET is_read = true
+            WHERE notification_id = %s AND epic = %s
+            """,
+            (notification_id, user["voter_epic"]),
+        )
+    return RedirectResponse("/dashboard", status_code=303)
+
+
+# BLO Verification Mode Toggle (AI Mode vs Manual Mode)
+@app.post("/blo/mode")
+def set_blo_mode(request: Request, mode: str = Form(...)):
+    user = require(request, "BLO")
+    cleaned = mode.strip().lower()
+    if cleaned not in ("ai", "manual"):
+        raise HTTPException(status_code=400, detail="Mode must be 'ai' or 'manual'")
+    ai_enabled = cleaned == "ai"
+    with db() as conn:
+        conn.execute(
+            "UPDATE blo SET ai_mode = %s WHERE blo_id = %s",
+            (ai_enabled, user["blo_id"]),
+        )
+    if ai_enabled:
+        set_flash(
+            request,
+            "info",
+            "Switched to AI Mode (Decision Tree): new submissions will be auto-evaluated, "
+            "and you can run AI Auto-Review on open requests below.",
+        )
+    else:
+        set_flash(
+            request,
+            "info",
+            "Switched to Manual Mode: open verification requests await your manual field report.",
+        )
+    return RedirectResponse("/dashboard", status_code=303)
+
+
+# BLO AI Mode: Auto-evaluate all OPEN verification requests with Decision Tree
+@app.post("/blo/ai/run")
+def run_ai_auto_review(request: Request):
+    user = require(request, "BLO")
+    accepted = 0
+    rejected = 0
+    try:
+        with db() as conn:
+            open_reqs = conn.execute(
+                """
+                SELECT request_id
+                FROM verification_request
+                WHERE blo_id = %s AND status = 'OPEN'
+                ORDER BY created_at
+                """,
+                (user["blo_id"],),
+            ).fetchall()
+            for r in open_reqs:
+                decision = _process_verification_with_ai(conn, r["request_id"])
+                if decision.acceptable:
+                    accepted += 1
+                else:
+                    rejected += 1
+        if accepted + rejected == 0:
+            set_flash(request, "info", "No open verification requests to evaluate.")
+        else:
+            note = (
+                f" Rejection notification(s) sent to {rejected} voter profile(s)."
+                if rejected
+                else ""
+            )
+            set_flash(
+                request,
+                "success",
+                f"AI Decision Tree processed {accepted + rejected} request(s): "
+                f"{accepted} accepted (ACCEPTABLE), {rejected} rejected (UNACCEPTABLE).{note}",
+            )
+    except psycopg.Error as exc:
+        set_flash(request, "danger", f"AI auto-review failed: {_pg_message(exc)}")
+    return RedirectResponse("/dashboard", status_code=303)
+
+
+# BLO AI Mode: Auto-evaluate a single OPEN verification request with Decision Tree
+@app.post("/blo/ai/evaluate/{request_id}")
+def run_ai_single_review(request: Request, request_id: int):
+    user = require(request, "BLO")
+    try:
+        with db() as conn:
+            owner = conn.execute(
+                "SELECT blo_id FROM verification_request WHERE request_id = %s",
+                (request_id,),
+            ).fetchone()
+            if not owner or owner["blo_id"] != user["blo_id"]:
+                raise HTTPException(status_code=403, detail="Verification request is not assigned to you")
+            decision = _process_verification_with_ai(conn, request_id)
+        if decision.acceptable:
+            set_flash(
+                request,
+                "success",
+                f"AI Decision Tree marked Request #{request_id} VERIFIED (ACCEPTABLE).",
+            )
+        else:
+            set_flash(
+                request,
+                "warning",
+                f"AI Decision Tree marked Request #{request_id} REJECTED (UNACCEPTABLE) "
+                "and sent a notification to the voter's profile.",
+            )
+    except psycopg.Error as exc:
+        set_flash(request, "danger", f"AI evaluation failed: {_pg_message(exc)}")
+    return RedirectResponse("/dashboard", status_code=303)
+
+
+# Process 2.3: BLO submits verification result & field report (Manual Mode)
 @app.post("/blo/verification/{request_id}")
 def verify(
     request: Request,
@@ -475,8 +683,15 @@ def verify(
                 "SELECT fn_record_verification(%s, %s, %s)",
                 (request_id, verified, field_report),
             )
-        outcome = "VERIFIED" if verified else "REJECTED"
-        set_flash(request, "success", f"Verification request #{request_id} marked {outcome}.")
+        if verified:
+            set_flash(request, "success", f"Verification request #{request_id} marked VERIFIED (ACCEPTABLE).")
+        else:
+            set_flash(
+                request,
+                "warning",
+                f"Verification request #{request_id} marked REJECTED (UNACCEPTABLE). "
+                "A rejection notification has been sent to the voter's profile.",
+            )
     except psycopg.Error as exc:
         set_flash(request, "danger", f"Verification update failed: {_pg_message(exc)}")
     return RedirectResponse("/dashboard", status_code=303)

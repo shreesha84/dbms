@@ -8,12 +8,57 @@
     <p class="mb-1">
       <strong>{{ voter.name }}</strong> (EPIC: <code>{{ voter.epic }}</code>) —
       <span class="badge bg-secondary">{{ voter.status }}</span>
+      {% if voter.acceptability == 'ACCEPTABLE' %}
+        <span class="badge bg-success">Acceptability: ACCEPTABLE</span>
+      {% elif voter.acceptability == 'UNACCEPTABLE' %}
+        <span class="badge bg-danger">Acceptability: UNACCEPTABLE</span>
+      {% else %}
+        <span class="badge bg-secondary">Acceptability: UNREVIEWED</span>
+      {% endif %}
     </p>
     <p class="text-muted small mb-0">
       Part {{ voter.part_no }} ({{ voter.booth_name }}), Section {{ voter.section_no }} ({{ voter.section_name }}) |
       House: {{ voter.house_no or 'N/A' }} | Age: {{ voter.age }} | Gender: {{ voter.gender }} |
       Assigned BLO: {{ voter.blo_name or 'Not yet assigned' }}
     </p>
+  </div>
+</div>
+
+<div class="card mb-4 shadow-sm {% if unread_count > 0 %}border-danger{% endif %}">
+  <div class="card-body">
+    <div class="d-flex justify-content-between align-items-center mb-2">
+      <h2 class="h5 m-0">Profile Notifications</h2>
+      {% if unread_count > 0 %}
+        <span class="badge bg-danger">{{ unread_count }} unread</span>
+      {% else %}
+        <span class="badge bg-secondary">All caught up</span>
+      {% endif %}
+    </div>
+    {% if notifications %}
+      <div class="list-group">
+        {% for n in notifications %}
+          <div class="list-group-item {% if not n.is_read %}list-group-item-danger{% endif %} d-flex justify-content-between align-items-start gap-3">
+            <div>
+              <div class="fw-semibold">
+                {{ n.title }}
+                {% if not n.is_read %}
+                  <span class="badge bg-danger ms-1">New</span>
+                {% endif %}
+              </div>
+              <div class="small mt-1">{{ n.message }}</div>
+              <div class="text-muted" style="font-size: 0.78rem;">{{ n.created_at }}</div>
+            </div>
+            {% if not n.is_read %}
+              <form method="post" action="/voter/notifications/{{ n.notification_id }}/read" class="m-0">
+                <button class="btn btn-sm btn-outline-secondary">Mark as read</button>
+              </form>
+            {% endif %}
+          </div>
+        {% endfor %}
+      </div>
+    {% else %}
+      <p class="text-muted small mb-0">No notifications right now.</p>
+    {% endif %}
   </div>
 </div>
 

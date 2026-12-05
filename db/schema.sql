@@ -6,9 +6,10 @@
 -- 1. Domain Types
 -- ============================================================================
 
-CREATE TYPE voter_status AS ENUM ('PENDING', 'VERIFIED', 'REJECTED', 'MIGRATED');
-CREATE TYPE form_status  AS ENUM ('SUBMITTED', 'VALID', 'INVALID');
-CREATE TYPE user_role    AS ENUM ('VOTER', 'BLO', 'ADMIN');
+CREATE TYPE voter_status         AS ENUM ('PENDING', 'VERIFIED', 'REJECTED', 'MIGRATED');
+CREATE TYPE form_status          AS ENUM ('SUBMITTED', 'VALID', 'INVALID');
+CREATE TYPE user_role            AS ENUM ('VOTER', 'BLO', 'ADMIN');
+CREATE TYPE acceptability_status AS ENUM ('UNREVIEWED', 'ACCEPTABLE', 'UNACCEPTABLE');
 
 -- ============================================================================
 -- 2. Core Tables (Mapped to DFD Data Stores D1-D4 + Supporting Tables)
@@ -33,7 +34,8 @@ CREATE TABLE blo (
     username  text NOT NULL UNIQUE,
     full_name text NOT NULL CHECK (length(trim(full_name)) > 0),
     part_no   integer NOT NULL REFERENCES part(part_no),
-    active    boolean NOT NULL DEFAULT true
+    active    boolean NOT NULL DEFAULT true,
+    ai_mode   boolean NOT NULL DEFAULT false
 );
 
 -- D1: Voter Records
@@ -49,16 +51,18 @@ CREATE TABLE voter (
     age             integer NOT NULL CHECK (age BETWEEN 18 AND 120),
     gender          text NOT NULL CHECK (gender IN ('M', 'F', 'T')),
     status          voter_status NOT NULL DEFAULT 'PENDING',
+    acceptability   acceptability_status NOT NULL DEFAULT 'UNREVIEWED',
     assigned_blo_id bigint REFERENCES blo(blo_id),
     updated_at      timestamptz NOT NULL DEFAULT now(),
     FOREIGN KEY (part_no, section_no) REFERENCES section(part_no, section_no),
     UNIQUE (part_no, serial_no)
 );
 
-CREATE INDEX idx_voter_part_section ON voter(part_no, section_no);
-CREATE INDEX idx_voter_status       ON voter(status);
-CREATE INDEX idx_voter_name         ON voter(name);
-CREATE INDEX idx_voter_assigned_blo ON voter(assigned_blo_id);
+CREATE INDEX idx_voter_part_section  ON voter(part_no, section_no);
+CREATE INDEX idx_voter_status        ON voter(status);
+CREATE INDEX idx_voter_acceptability ON voter(acceptability);
+CREATE INDEX idx_voter_name          ON voter(name);
+CREATE INDEX idx_voter_assigned_blo  ON voter(assigned_blo_id);
 
 -- D2: Enumeration Forms (Process 1.0 & 2.1)
 CREATE TABLE enumeration_form (
@@ -140,6 +144,19 @@ CREATE TABLE audit_log (
 );
 
 CREATE INDEX idx_audit_log_record ON audit_log(table_name, record_key, changed_at DESC);
+
+-- Voter Profile Notifications (sent automatically when a candidate is rejected)
+CREATE TABLE voter_notification (
+    notification_id bigserial PRIMARY KEY,
+    epic            text NOT NULL REFERENCES voter(epic),
+    request_id      bigint REFERENCES verification_request(request_id),
+    title           text NOT NULL CHECK (length(trim(title)) > 0),
+    message         text NOT NULL CHECK (length(trim(message)) > 0),
+    is_read         boolean NOT NULL DEFAULT false,
+    created_at      timestamptz NOT NULL DEFAULT now()
+);
+
+CREATE INDEX idx_voter_notification_epic ON voter_notification(epic, created_at DESC);
 
 -- ============================================================================
 -- 3. Triggers (Timestamps, Status Audit, Post-Migration Immutability Guard)
@@ -346,15 +363,25 @@ BEGIN
 
     IF p_ok THEN
         UPDATE voter
-        SET name     = COALESCE(NULLIF(trim(f.payload->>'name'), ''), name),
-            age      = COALESCE(NULLIF(trim(f.payload->>'age'), '')::integer, age),
-            house_no = COALESCE(NULLIF(trim(f.payload->>'house_no'), ''), house_no),
-            status   = 'VERIFIED'
+        SET name          = COALESCE(NULLIF(trim(f.payload->>'name'), ''), name),
+            age           = COALESCE(NULLIF(trim(f.payload->>'age'), '')::integer, age),
+            house_no      = COALESCE(NULLIF(trim(f.payload->>'house_no'), ''), house_no),
+            status        = 'VERIFIED',
+            acceptability = 'ACCEPTABLE'
         WHERE epic = r.epic;
     ELSE
         UPDATE voter
-        SET status = 'REJECTED'
+        SET status        = 'REJECTED',
+            acceptability = 'UNACCEPTABLE'
         WHERE epic = r.epic;
+
+        INSERT INTO voter_notification(epic, request_id, title, message)
+        VALUES (
+            r.epic,
+            p_request,
+            'Verification Rejected',
+            format('Your verification request #%s was rejected. Reason: %s', p_request, trim(p_report))
+        );
     END IF;
 END;
 $$;
@@ -472,7 +499,8 @@ SELECT
     v.house_no,
     v.age,
     v.gender,
-    v.status
+    v.status,
+    v.acceptability
 FROM voter v
 JOIN blo b     ON b.blo_id = v.assigned_blo_id
 JOIN part p    ON p.part_no = v.part_no
@@ -551,8 +579,9 @@ REVOKE ALL ON ALL TABLES IN SCHEMA public FROM PUBLIC;
 REVOKE ALL ON ALL FUNCTIONS IN SCHEMA public FROM PUBLIC;
 
 -- Voter role: read own roll context and invoke voter submission/migration workflows
-GRANT SELECT ON voter, part, section, enumeration_form, migration_record, verification_request TO voter_role;
+GRANT SELECT ON voter, part, section, enumeration_form, migration_record, verification_request, voter_notification TO voter_role;
 GRANT INSERT, UPDATE ON enumeration_form, verification_request TO voter_role;
+GRANT UPDATE ON voter_notification TO voter_role;
 GRANT INSERT ON migration_record TO voter_role;
 GRANT USAGE, SELECT ON SEQUENCE enumeration_form_form_id_seq,
                                 migration_record_migration_id_seq,
@@ -565,10 +594,10 @@ GRANT EXECUTE ON FUNCTION
 TO voter_role;
 
 -- BLO role: read assigned voters/requests and submit field verification outcomes
-GRANT SELECT ON v_blo_assigned_voters, verification_request, enumeration_form, voter, migration_record, part, section TO blo_role;
-GRANT UPDATE ON verification_request, voter TO blo_role;
-GRANT INSERT ON audit_log TO blo_role;
-GRANT USAGE, SELECT ON SEQUENCE audit_log_audit_id_seq TO blo_role;
+GRANT SELECT ON v_blo_assigned_voters, verification_request, enumeration_form, voter, migration_record, part, section, blo, voter_notification TO blo_role;
+GRANT UPDATE ON verification_request, voter, blo TO blo_role;
+GRANT INSERT ON audit_log, voter_notification TO blo_role;
+GRANT USAGE, SELECT ON SEQUENCE audit_log_audit_id_seq, voter_notification_notification_id_seq TO blo_role;
 GRANT EXECUTE ON FUNCTION fn_record_verification(bigint, boolean, text) TO blo_role;
 
 -- Admin role: full access to schema objects and administrative workflows

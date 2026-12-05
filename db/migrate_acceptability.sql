@@ -106,10 +106,19 @@ JOIN blo b     ON b.blo_id = v.assigned_blo_id
 JOIN part p    ON p.part_no = v.part_no
 JOIN section s ON s.part_no = v.part_no AND s.section_no = v.section_no;
 
-GRANT SELECT, UPDATE ON voter_notification TO voter_role;
-GRANT SELECT ON blo, voter_notification TO blo_role;
-GRANT UPDATE ON blo TO blo_role;
-GRANT INSERT ON voter_notification TO blo_role;
-GRANT USAGE, SELECT ON SEQUENCE voter_notification_notification_id_seq TO blo_role;
-GRANT ALL ON ALL TABLES IN SCHEMA public TO admin_role;
-GRANT ALL ON ALL SEQUENCES IN SCHEMA public TO admin_role;
+DO $$
+BEGIN
+    IF EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'voter_role') THEN
+        GRANT SELECT, UPDATE ON voter_notification TO voter_role;
+    END IF;
+    IF EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'blo_role') THEN
+        GRANT SELECT ON blo, voter_notification TO blo_role;
+        GRANT UPDATE ON blo TO blo_role;
+        GRANT INSERT ON voter_notification TO blo_role;
+        GRANT USAGE, SELECT ON SEQUENCE voter_notification_notification_id_seq TO blo_role;
+    END IF;
+    IF EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'admin_role') THEN
+        GRANT ALL ON ALL TABLES IN SCHEMA public TO admin_role;
+        GRANT ALL ON ALL SEQUENCES IN SCHEMA public TO admin_role;
+    END IF;
+END $$;

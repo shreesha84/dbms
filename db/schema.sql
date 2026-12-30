@@ -687,7 +687,8 @@ TO voter_role;
 -- BLO role: read assigned voters/requests and submit field verification outcomes
 GRANT SELECT ON v_blo_assigned_voters, verification_request, enumeration_form, voter, migration_record, part, section, blo, voter_notification, rule_settings, duplicate_review, household_review TO blo_role;
 GRANT UPDATE ON verification_request, voter, blo TO blo_role;
-GRANT INSERT ON audit_log, voter_notification TO blo_role;
+GRANT SELECT, INSERT ON audit_log TO blo_role;
+GRANT INSERT ON voter_notification TO blo_role;
 GRANT USAGE, SELECT ON SEQUENCE audit_log_audit_id_seq, voter_notification_notification_id_seq TO blo_role;
 GRANT EXECUTE ON FUNCTION fn_record_verification(bigint, boolean, text) TO blo_role;
 

@@ -197,7 +197,7 @@ BEGIN
         GRANT SELECT ON rule_settings TO voter_role;
     END IF;
     IF EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'blo_role') THEN
-        GRANT SELECT ON rule_settings, duplicate_review, household_review TO blo_role;
+        GRANT SELECT ON rule_settings, duplicate_review, household_review, audit_log TO blo_role;
     END IF;
     IF EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'admin_role') THEN
         GRANT ALL ON ALL TABLES IN SCHEMA public TO admin_role;

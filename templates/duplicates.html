@@ -2,7 +2,7 @@
 {% block body %}
 <div class="page-header">
   <div>
-    <div class="eyebrow">Step 5 &middot; AI Duplicate Detection</div>
+    <div class="eyebrow">AI Duplicate Detection</div>
     <h1>Duplicate Finder</h1>
     <p class="muted small mb-0">
       Two records side by side, scored by scikit-learn <span class="mono">LogisticRegression</span>.
@@ -33,6 +33,9 @@
 
 <div class="alert alert-info">
   <strong>Evaluation notice:</strong> {{ metrics.label }} ({{ metrics.train_pairs }} train / {{ metrics.test_pairs }} held-out test pairs).
+  Train F1: <span class="mono">{{ (metrics.train_f1 * 100) | round(1) }}%</span> &middot;
+  5-fold CV F1: <span class="mono">{{ (metrics.cv_f1_mean * 100) | round(1) }}% &plusmn; {{ (metrics.cv_f1_std * 100) | round(1) }}%</span> &middot;
+  Test F1: <span class="mono">{{ (metrics.test_f1 * 100) | round(1) }}%</span>.
   Features: name similarity, relation similarity, age gap, same gender, same house number.
 </div>
 

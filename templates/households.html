@@ -1,0 +1,85 @@
+{% extends 'base.html' %}
+{% block body %}
+<div class="page-header">
+  <div>
+    <div class="eyebrow">Step 5B &middot; Advisory Anomaly Check</div>
+    <h1>Unusual Household Check</h1>
+    <p class="muted small mb-0">
+      Scored with scikit-learn <span class="mono">IsolationForest</span> on voter count, age spread, gender ratio, and distinct relation names.
+    </p>
+  </div>
+  <a href="/dashboard" class="btn btn-quiet btn-sm">Back to Register</a>
+</div>
+
+<div class="alert alert-warning">
+  <strong>Advisory only:</strong> A flag only asks an officer to look. Large families and hostels can be genuine, and <strong>no voter record is ever changed</strong>.
+</div>
+
+<section class="grid-4">
+  <div class="stat-card">
+    <div class="stat-value">{{ result.total_households }}</div>
+    <div class="stat-label">Households scored</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-value">{{ result.skipped_blank }}</div>
+    <div class="stat-label">Blank house numbers skipped</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-value">{{ result.medians.voter_count | round(0) | int }}</div>
+    <div class="stat-label">Typical voters per house</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-value">{{ planted_eval.reached_top_n }} / {{ planted_eval.planted_count }}</div>
+    <div class="stat-label">Planted odd houses in top {{ planted_eval.top_n }}</div>
+  </div>
+</section>
+
+<div class="table-wrap">
+  <table>
+    <thead>
+      <tr>
+        <th>Rank</th>
+        <th>House / Section</th>
+        <th class="num">Voters</th>
+        <th class="num">Age Spread</th>
+        <th class="num">Male %</th>
+        <th class="num">Relations</th>
+        <th>How it differs from typical</th>
+        <th>Status / Action</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for h in result.top %}
+        <tr>
+          <td class="mono">#{{ loop.index }}</td>
+          <td>
+            <div class="mono"><strong>{{ h.house_no }}</strong></div>
+            <div class="small muted">Part {{ h.part_no }}, Sec {{ h.section_no }}</div>
+          </td>
+          <td class="num">{{ h.voter_count }}</td>
+          <td class="num">{{ h.age_spread }} yrs</td>
+          <td class="num">{{ (h.gender_ratio * 100) | round(0) | int }}%</td>
+          <td class="num">{{ h.distinct_relations }}</td>
+          <td class="small">{{ h.differences | join('; ') }}</td>
+          <td>
+            {% if h.review and h.review.status == 'NOTED' %}
+              <span class="badge badge-green">Reviewed</span>
+            {% else %}
+              <form method="post" action="/admin/households/note" class="mb-0">
+                <input type="hidden" name="part_no" value="{{ h.part_no }}">
+                <input type="hidden" name="section_no" value="{{ h.section_no }}">
+                <input type="hidden" name="house_no" value="{{ h.house_no }}">
+                <input type="hidden" name="anomaly_score" value="{{ h.anomaly_score }}">
+                <button class="btn btn-quiet btn-sm" type="submit">Mark Reviewed</button>
+              </form>
+            {% endif %}
+          </td>
+        </tr>
+      {% else %}
+        <tr><td colspan="8" class="muted">No households available to score.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+<p class="small muted mt-2">{{ planted_eval.label }}.</p>
+{% endblock %}

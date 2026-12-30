@@ -1,166 +1,251 @@
 {% extends 'base.html' %}
 {% block body %}
-<div class="d-flex justify-content-between align-items-center mb-3">
-  <h1 class="h3 m-0">SIR Administrator Dashboard</h1>
-  <a class="btn btn-outline-primary btn-sm" href="/admin/report.csv">Export Part Summary CSV</a>
-</div>
-
-<div class="row g-4 mb-4">
-  <div class="col-md-6">
-    <h2 class="h5">6.0 Part Summary</h2>
-    <table class="table table-sm table-bordered bg-white">
-      <thead><tr><th>Part</th><th>Booth</th><th>Total</th><th>M / F / T</th></tr></thead>
-      <tbody>
-        {% for r in sums %}
-          <tr>
-            <td>{{ r.part_no }}</td>
-            <td>{{ r.booth_name }}</td>
-            <td>{{ r.electors }}</td>
-            <td>{{ r.male }} / {{ r.female }} / {{ r.third_gender }}</td>
-          </tr>
-        {% else %}
-          <tr><td colspan="4" class="text-muted">No parts loaded.</td></tr>
-        {% endfor %}
-      </tbody>
-    </table>
+<div class="page-header">
+  <div>
+    <div class="eyebrow">Administration &middot; Roll Overview</div>
+    <h1>SIR Administrator Register</h1>
   </div>
-
-  <div class="col-md-6">
-    <h2 class="h5">6.0 Status Summary</h2>
-    <table class="table table-sm table-bordered bg-white">
-      <thead><tr><th>Status</th><th>Electors</th></tr></thead>
-      <tbody>
-        {% for r in statuses %}
-          <tr><td>{{ r.status }}</td><td>{{ r.electors }}</td></tr>
-        {% else %}
-          <tr><td colspan="2" class="text-muted">No voter records loaded.</td></tr>
-        {% endfor %}
-      </tbody>
-    </table>
+  <div class="btn-group">
+    <a class="btn btn-outline btn-sm" href="/admin/report.csv">Export Part Summary CSV</a>
   </div>
 </div>
 
-<div class="row g-4 mb-4">
-  <div class="col-md-7">
-    <h2 class="h5">6.0 Section Progress</h2>
-    <table class="table table-sm table-bordered bg-white">
-      <thead><tr><th>Part / Sec</th><th>Total</th><th>Pending</th><th>Verified</th><th>Rejected</th><th>Migrated</th></tr></thead>
-      <tbody>
-        {% for r in sections %}
-          <tr>
-            <td>{{ r.part_no }} / {{ r.section_no }}</td>
-            <td>{{ r.electors }}</td>
-            <td>{{ r.pending }}</td>
-            <td>{{ r.verified }}</td>
-            <td>{{ r.rejected }}</td>
-            <td>{{ r.migrated }}</td>
-          </tr>
-        {% else %}
-          <tr><td colspan="6" class="text-muted">No sections loaded.</td></tr>
-        {% endfor %}
-      </tbody>
-    </table>
+<!-- Four Large Counts -->
+<section class="grid-4" aria-label="Key roll counts">
+  <div class="stat-card">
+    <div class="stat-value">{{ counts.total }}</div>
+    <div class="stat-label">Total electors</div>
   </div>
+  <div class="stat-card">
+    <div class="stat-value">{{ counts.verified }}</div>
+    <div class="stat-label">Verified electors</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-value">{{ counts.pending }}</div>
+    <div class="stat-label">Pending verification</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-value">{{ counts.open_requests }}</div>
+    <div class="stat-label">Open review requests</div>
+  </div>
+</section>
 
-  <div class="col-md-5">
-    <h2 class="h5">6.0 Booth &amp; BLO Statistics</h2>
-    <table class="table table-sm table-bordered bg-white">
-      <thead><tr><th>BLO</th><th>Part</th><th>Assigned</th><th>Pending</th><th>Verified</th></tr></thead>
-      <tbody>
-        {% for r in pending %}
-          <tr>
-            <td>{{ r.full_name }}</td>
-            <td>{{ r.part_no }}</td>
-            <td>{{ r.total_assigned }}</td>
-            <td>{{ r.pending }}</td>
-            <td>{{ r.verified }}</td>
-          </tr>
-        {% else %}
-          <tr><td colspan="5" class="text-muted">No BLOs registered.</td></tr>
-        {% endfor %}
-      </tbody>
-    </table>
+<!-- Section Progress as Simple Bars -->
+<section class="panel">
+  <div class="panel-header">
+    <h2 class="mb-0">Section Progress</h2>
+    <span class="small muted">Green: Verified &middot; Amber: Pending / Migrated &middot; Red: Rejected</span>
   </div>
+  {% if sections %}
+    <div class="progress-list">
+      {% for r in sections %}
+        {% set total = r.electors if r.electors > 0 else 1 %}
+        {% set p_ver = (r.verified / total * 100) | round(1) %}
+        {% set p_pen = ((r.pending + r.migrated) / total * 100) | round(1) %}
+        {% set p_rej = (r.rejected / total * 100) | round(1) %}
+        <div>
+          <div class="progress-row-head">
+            <div>
+              <strong>Part {{ r.part_no }}, Section {{ r.section_no }}</strong>
+              <span class="muted small"> — {{ r.section_name }}</span>
+            </div>
+            <div class="mono small muted">
+              {{ r.verified }}/{{ r.electors }} verified &middot; {{ r.pending }} pending{% if r.rejected %} &middot; {{ r.rejected }} rejected{% endif %}{% if r.migrated %} &middot; {{ r.migrated }} migrated{% endif %}
+            </div>
+          </div>
+          <div class="bar-track" role="img" aria-label="Section {{ r.section_no }} progress: {{ r.verified }} verified out of {{ r.electors }}">
+            <div class="bar-green" style="width: {{ p_ver }}%;"></div>
+            <div class="bar-amber" style="width: {{ p_pen }}%;"></div>
+            <div class="bar-red" style="width: {{ p_rej }}%;"></div>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  {% else %}
+    <p class="muted small mb-0">No sections loaded.</p>
+  {% endif %}
+</section>
+
+<!-- Quick links to Glass Box tools -->
+<section class="grid-4">
+  <a href="/admin/simulator" class="panel mb-0" style="text-decoration: none; color: inherit;">
+    <div class="eyebrow">Step 4</div>
+    <h3 class="mb-1">Rule Simulator</h3>
+    <p class="small muted mb-0">Test similarity &amp; age thresholds across ~200 change requests without changing data.</p>
+  </a>
+  <a href="/admin/duplicates" class="panel mb-0" style="text-decoration: none; color: inherit;">
+    <div class="eyebrow">Step 5 &middot; AI</div>
+    <h3 class="mb-1">Duplicate Finder</h3>
+    <p class="small muted mb-0">LogisticRegression pair review with precision/recall on planted test pairs.</p>
+  </a>
+  <a href="/admin/households" class="panel mb-0" style="text-decoration: none; color: inherit;">
+    <div class="eyebrow">Step 5B &middot; Advisory</div>
+    <h3 class="mb-1">Unusual Households</h3>
+    <p class="small muted mb-0">IsolationForest flags top 10 households for officer review only.</p>
+  </a>
+  <a href="/admin/audit" class="panel mb-0" style="text-decoration: none; color: inherit;">
+    <div class="eyebrow">Step 6</div>
+    <h3 class="mb-1">Audit Hash Check</h3>
+    <p class="small muted mb-0">Verify the SHA-256 chain across every historical status transition.</p>
+  </a>
+</section>
+
+<!-- Active Rule Settings -->
+<section class="panel mt-2">
+  <div class="panel-header">
+    <h2 class="mb-0">Active Decision-Tree Rules</h2>
+    <span class="small muted">Saved on every new decision trace</span>
+  </div>
+  <form method="post" action="/admin/rules" class="grid-2" style="align-items: end;">
+    <label class="field">
+      Name similarity threshold (0.00 – 1.00)
+      <input name="name_similarity_threshold" type="number" step="0.01" min="0" max="1" value="{{ '%.2f' | format(settings.name_similarity_threshold) }}" required>
+    </label>
+    <label class="field">
+      Age tolerance (&plusmn; years)
+      <input name="age_tolerance" type="number" min="0" max="20" value="{{ settings.age_tolerance }}" required>
+    </label>
+    <div>
+      <button class="btn btn-sm" type="submit">Save Active Rules</button>
+      <a class="btn btn-quiet btn-sm" href="/admin/simulator">Test in Simulator first</a>
+    </div>
+    <div class="small muted">
+      Last updated by <span class="mono">{{ settings.updated_by or 'system' }}</span>.
+    </div>
+  </form>
+</section>
+
+<div class="grid-2 mt-2">
+  <section class="panel mb-0">
+    <div class="panel-header">
+      <h2 class="mb-0">Booth &amp; BLO Allocation</h2>
+      <span class="mono small muted">3.0</span>
+    </div>
+    <p class="small muted">Assigns all voters in the selected part to the chosen active BLO.</p>
+    <form method="post" action="/admin/assign" class="form-stack">
+      <label class="field">
+        Part Number
+        {% if sums %}
+          <select name="part_no" required>
+            {% for r in sums %}
+              <option value="{{ r.part_no }}">Part {{ r.part_no }} — {{ r.booth_name }} ({{ r.electors }} electors)</option>
+            {% endfor %}
+          </select>
+        {% else %}
+          <input name="part_no" type="number" value="271" required>
+        {% endif %}
+      </label>
+      <label class="field">
+        BLO
+        <select name="blo_id" required {% if not blos %}disabled{% endif %}>
+          {% for b in blos %}
+            <option value="{{ b.blo_id }}">{{ b.full_name }} (Part {{ b.part_no }})</option>
+          {% else %}
+            <option value="">No active BLOs registered</option>
+          {% endfor %}
+        </select>
+      </label>
+      <button class="btn btn-outline btn-sm" type="submit" {% if not blos %}disabled{% endif %}>Assign Part Voters to BLO</button>
+    </form>
+  </section>
+
+  <section class="panel mb-0">
+    <div class="panel-header">
+      <h2 class="mb-0">SIR Configuration &amp; Roll Update</h2>
+      <span class="mono small muted">5.0</span>
+    </div>
+    <form method="post" action="/admin/config" class="form-stack mb-2">
+      <div class="grid-2">
+        <label class="field">
+          Start Date
+          <input name="start_date" type="date" required>
+        </label>
+        <label class="field">
+          End Date
+          <input name="end_date" type="date" required>
+        </label>
+      </div>
+      <label class="checkbox-row">
+        <input id="approve" name="approve" type="checkbox" value="true">
+        <span>Approve SIR window now</span>
+      </label>
+      <button class="btn btn-sm" type="submit">Save Configuration</button>
+    </form>
+    <form method="post" action="/admin/apply" style="border-top: 1px solid var(--rule); padding-top: 0.75rem;">
+      <button class="btn btn-reject btn-sm" type="submit" style="width: 100%;">Apply Electoral Roll Update</button>
+    </form>
+  </section>
 </div>
 
-<div class="row g-4 mb-4">
-  <div class="col-md-6">
-    <div class="card shadow-sm h-100">
-      <div class="card-body">
-        <h2 class="h5">3.0 Booth &amp; BLO Allocation</h2>
-        <p class="text-muted small mb-2">Assigns all voters in the selected part to the chosen BLO.</p>
-        <form method="post" action="/admin/assign" class="d-grid gap-2">
-          <label class="form-label mb-0">Part Number
-            {% if sums %}
-              <select name="part_no" class="form-select" required>
-                {% for r in sums %}
-                  <option value="{{ r.part_no }}">Part {{ r.part_no }} — {{ r.booth_name }}</option>
-                {% endfor %}
-              </select>
-            {% else %}
-              <input name="part_no" type="number" value="271" class="form-control" required>
-            {% endif %}
-          </label>
-          <label class="form-label mb-0">BLO
-            <select name="blo_id" class="form-select" required {% if not blos %}disabled{% endif %}>
-              {% for b in blos %}
-                <option value="{{ b.blo_id }}">{{ b.full_name }} (Part {{ b.part_no }})</option>
+<div class="grid-2 mt-2">
+  <section>
+    <h2 class="mb-1">Part Summary</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Part</th><th>Booth</th><th class="num">Total</th><th class="num">M / F / T</th></tr></thead>
+        <tbody>
+          {% for r in sums %}
+            <tr>
+              <td class="mono">{{ r.part_no }}</td>
+              <td>{{ r.booth_name }}</td>
+              <td class="num">{{ r.electors }}</td>
+              <td class="num">{{ r.male }} / {{ r.female }} / {{ r.third_gender }}</td>
+            </tr>
+          {% else %}
+            <tr><td colspan="4" class="muted">No parts loaded.</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="mb-1">BLO Workload</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>BLO</th><th>Part</th><th class="num">Assigned</th><th class="num">Pending</th><th class="num">Verified</th></tr></thead>
+        <tbody>
+          {% for r in pending %}
+            <tr>
+              <td>{{ r.full_name }}</td>
+              <td class="mono">{{ r.part_no }}</td>
+              <td class="num">{{ r.total_assigned }}</td>
+              <td class="num">{{ r.pending }}</td>
+              <td class="num">{{ r.verified }}</td>
+            </tr>
+          {% else %}
+            <tr><td colspan="5" class="muted">No BLOs registered.</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </section>
+</div>
+
+<section class="mt-2">
+  <h2 class="mb-1">Recent SIR Configurations</h2>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>ID</th><th>Window</th><th>Approved</th><th>Approved By</th></tr></thead>
+      <tbody>
+        {% for c in configs %}
+          <tr>
+            <td class="mono">#{{ c.config_id }}</td>
+            <td class="mono">{{ c.start_date }} to {{ c.end_date }}</td>
+            <td>
+              {% if c.approved %}
+                <span class="badge badge-green">Approved</span>
               {% else %}
-                <option value="">No active BLOs registered</option>
-              {% endfor %}
-            </select>
-          </label>
-          <button class="btn btn-secondary mt-2" {% if not blos %}disabled{% endif %}>Assign Part Voters to BLO</button>
-        </form>
-      </div>
-    </div>
+                <span class="badge badge-amber">Pending</span>
+              {% endif %}
+            </td>
+            <td class="mono small">{{ c.approved_by or '—' }}</td>
+          </tr>
+        {% else %}
+          <tr><td colspan="4" class="muted">No SIR configurations saved yet.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
   </div>
-
-  <div class="col-md-6">
-    <div class="card shadow-sm h-100">
-      <div class="card-body">
-        <h2 class="h5">5.0 SIR Configuration &amp; Roll Update</h2>
-        <form method="post" action="/admin/config" class="d-grid gap-2 mb-3">
-          <div class="row g-2">
-            <div class="col">
-              <label class="form-label mb-0">Start Date
-                <input name="start_date" type="date" class="form-control" required>
-              </label>
-            </div>
-            <div class="col">
-              <label class="form-label mb-0">End Date
-                <input name="end_date" type="date" class="form-control" required>
-              </label>
-            </div>
-          </div>
-          <div class="form-check">
-            <input id="approve" name="approve" type="checkbox" value="true" class="form-check-input">
-            <label class="form-check-label" for="approve">Approve SIR window now</label>
-          </div>
-          <button class="btn btn-primary">Save Configuration</button>
-        </form>
-        <form method="post" action="/admin/apply">
-          <button class="btn btn-danger w-100">Apply Electoral Roll Update</button>
-        </form>
-      </div>
-    </div>
-  </div>
-</div>
-
-<h2 class="h5">Recent SIR Configurations</h2>
-<table class="table table-sm table-bordered bg-white">
-  <thead><tr><th>ID</th><th>Window</th><th>Approved</th><th>Approved By</th></tr></thead>
-  <tbody>
-    {% for c in configs %}
-      <tr>
-        <td>#{{ c.config_id }}</td>
-        <td>{{ c.start_date }} to {{ c.end_date }}</td>
-        <td>{{ 'Yes' if c.approved else 'No' }}</td>
-        <td>{{ c.approved_by or '—' }}</td>
-      </tr>
-    {% else %}
-      <tr><td colspan="4" class="text-muted">No SIR configurations saved yet.</td></tr>
-    {% endfor %}
-  </tbody>
-</table>
+</section>
 {% endblock %}

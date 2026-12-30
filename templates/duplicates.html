@@ -1,0 +1,90 @@
+{% extends 'base.html' %}
+{% block body %}
+<div class="page-header">
+  <div>
+    <div class="eyebrow">Step 5 &middot; AI Duplicate Detection</div>
+    <h1>Duplicate Finder</h1>
+    <p class="muted small mb-0">
+      Two records side by side, scored by scikit-learn <span class="mono">LogisticRegression</span>.
+      <strong>No record is ever deleted automatically.</strong>
+    </p>
+  </div>
+  <a href="/dashboard" class="btn btn-quiet btn-sm">Back to Register</a>
+</div>
+
+<section class="grid-4">
+  <div class="stat-card">
+    <div class="stat-value">{{ (metrics.precision * 100) | round(1) }}%</div>
+    <div class="stat-label">Precision (planted test pairs)</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-value">{{ (metrics.recall * 100) | round(1) }}%</div>
+    <div class="stat-label">Recall (planted test pairs)</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-value">{{ metrics.test_pairs }}</div>
+    <div class="stat-label">Held-out test pairs</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-value">{{ total_flagged }}</div>
+    <div class="stat-label">Candidate roll pairs flagged</div>
+  </div>
+</section>
+
+<div class="alert alert-info">
+  <strong>Evaluation notice:</strong> {{ metrics.label }} ({{ metrics.train_pairs }} train / {{ metrics.test_pairs }} held-out test pairs).
+  Features: name similarity, relation similarity, age gap, same gender, same house number.
+</div>
+
+{% for c in candidates %}
+  <section class="panel">
+    <div class="row-between">
+      <div>
+        <strong>Match Score: <span class="mono">{{ (c.score * 100) | round(1) }}%</span></strong>
+        <span class="small muted">
+          &middot; Name sim: <span class="mono">{{ (c.features.name_similarity * 100) | round(0) | int }}%</span>
+          &middot; Relation sim: <span class="mono">{{ (c.features.relation_similarity * 100) | round(0) | int }}%</span>
+          &middot; Age gap: <span class="mono">{{ c.features.age_gap | int }}</span> yrs
+          &middot; Same house: <span class="mono">{{ 'Yes' if c.features.same_house else 'No' }}</span>
+        </span>
+      </div>
+      {% if c.review %}
+        {% if c.review.status == 'KEEP' %}
+          <span class="badge badge-green">Kept Separate</span>
+        {% elif c.review.status == 'DUPLICATE' %}
+          <span class="badge badge-red">Marked Duplicate</span>
+        {% endif %}
+      {% else %}
+        <span class="badge badge-amber">Needs Review</span>
+      {% endif %}
+    </div>
+
+    <div class="split-compare">
+      <div class="compare-box">
+        <div class="compare-label">Record A &middot; <span class="mono">{{ c.record_a.epic }}</span></div>
+        <div><strong>{{ c.record_a.name }}</strong></div>
+        <div class="small">Relation: {{ c.record_a.relation_name or '—' }} ({{ c.record_a.relation_type }})</div>
+        <div class="small mono">Age {{ c.record_a.age }} &middot; {{ c.record_a.gender }} &middot; House {{ c.record_a.house_no or 'N/A' }} &middot; Sec {{ c.record_a.section_no }}</div>
+      </div>
+      <div class="compare-box">
+        <div class="compare-label">Record B &middot; <span class="mono">{{ c.record_b.epic }}</span></div>
+        <div><strong>{{ c.record_b.name }}</strong></div>
+        <div class="small">Relation: {{ c.record_b.relation_name or '—' }} ({{ c.record_b.relation_type }})</div>
+        <div class="small mono">Age {{ c.record_b.age }} &middot; {{ c.record_b.gender }} &middot; House {{ c.record_b.house_no or 'N/A' }} &middot; Sec {{ c.record_b.section_no }}</div>
+      </div>
+    </div>
+
+    <form method="post" action="/admin/duplicates/decide" class="btn-group mt-1">
+      <input type="hidden" name="epic_a" value="{{ c.epic_a }}">
+      <input type="hidden" name="epic_b" value="{{ c.epic_b }}">
+      <input type="hidden" name="score" value="{{ c.score }}">
+      <button class="btn btn-quiet btn-sm" type="submit" name="decision" value="KEEP">Keep Separate</button>
+      <button class="btn btn-reject btn-sm" type="submit" name="decision" value="DUPLICATE">Mark as Duplicate</button>
+    </form>
+  </section>
+{% else %}
+  <div class="panel-subtle">
+    <p class="muted small mb-0">No candidate duplicate pairs scored above the review threshold on the current roll.</p>
+  </div>
+{% endfor %}
+{% endblock %}

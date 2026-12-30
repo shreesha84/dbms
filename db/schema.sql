@@ -79,18 +79,63 @@ CREATE INDEX idx_enumeration_form_epic ON enumeration_form(epic, submitted_at DE
 
 -- Process 2.2 & 2.3: Field Verification Requests & BLO Reports
 CREATE TABLE verification_request (
-    request_id   bigserial PRIMARY KEY,
-    form_id      bigint NOT NULL REFERENCES enumeration_form(form_id),
-    epic         text NOT NULL REFERENCES voter(epic),
-    blo_id       bigint NOT NULL REFERENCES blo(blo_id),
-    status       text NOT NULL DEFAULT 'OPEN' CHECK (status IN ('OPEN', 'VERIFIED', 'REJECTED')),
-    field_report text,
-    created_at   timestamptz NOT NULL DEFAULT now(),
-    completed_at timestamptz
+    request_id     bigserial PRIMARY KEY,
+    form_id        bigint NOT NULL REFERENCES enumeration_form(form_id),
+    epic           text NOT NULL REFERENCES voter(epic),
+    blo_id         bigint NOT NULL REFERENCES blo(blo_id),
+    status         text NOT NULL DEFAULT 'OPEN' CHECK (status IN ('OPEN', 'VERIFIED', 'REJECTED')),
+    field_report   text,
+    decision_trace jsonb,
+    decided_by     text,
+    created_at     timestamptz NOT NULL DEFAULT now(),
+    completed_at   timestamptz
 );
 
 CREATE UNIQUE INDEX uq_verification_form ON verification_request(form_id);
+CREATE UNIQUE INDEX uq_one_open_verification_per_voter
+    ON verification_request(epic)
+    WHERE status = 'OPEN';
 CREATE INDEX idx_verification_blo_status ON verification_request(blo_id, status);
+
+-- Adjustable decision-tree rules (Step 3 & Step 4)
+CREATE TABLE rule_settings (
+    id                        integer PRIMARY KEY CHECK (id = 1),
+    name_similarity_threshold numeric(4,3) NOT NULL DEFAULT 0.650 CHECK (name_similarity_threshold BETWEEN 0 AND 1),
+    age_tolerance             integer NOT NULL DEFAULT 2 CHECK (age_tolerance BETWEEN 0 AND 20),
+    updated_by                text,
+    updated_at                timestamptz NOT NULL DEFAULT now()
+);
+
+INSERT INTO rule_settings(id, name_similarity_threshold, age_tolerance, updated_by)
+VALUES (1, 0.650, 2, 'system')
+ON CONFLICT (id) DO NOTHING;
+
+-- Duplicate pair officer review decisions (Step 5)
+CREATE TABLE duplicate_review (
+    review_id  bigserial PRIMARY KEY,
+    epic_a     text NOT NULL REFERENCES voter(epic),
+    epic_b     text NOT NULL REFERENCES voter(epic),
+    score      numeric(5,4) NOT NULL,
+    status     text NOT NULL DEFAULT 'OPEN' CHECK (status IN ('OPEN', 'KEEP', 'DUPLICATE')),
+    decided_by text,
+    decided_at timestamptz,
+    CHECK (epic_a < epic_b),
+    UNIQUE (epic_a, epic_b)
+);
+
+-- Unusual household officer review notes (Step 5B)
+CREATE TABLE household_review (
+    review_id     bigserial PRIMARY KEY,
+    part_no       integer NOT NULL,
+    section_no    integer NOT NULL,
+    house_no      text NOT NULL,
+    anomaly_score numeric(6,4) NOT NULL,
+    status        text NOT NULL DEFAULT 'OPEN' CHECK (status IN ('OPEN', 'NOTED')),
+    note          text,
+    decided_by    text,
+    decided_at    timestamptz,
+    UNIQUE (part_no, section_no, house_no)
+);
 
 -- D4: Migration Records (Process 4.0 & 5.0)
 CREATE TABLE migration_record (
@@ -132,7 +177,7 @@ CREATE TABLE app_user (
     )
 );
 
--- Audit Trail for Voter Status Transitions
+-- Audit Trail for Voter Status Transitions (SHA-256 hash chained, Step 6)
 CREATE TABLE audit_log (
     audit_id   bigserial PRIMARY KEY,
     table_name text NOT NULL,
@@ -140,7 +185,9 @@ CREATE TABLE audit_log (
     old_value  text,
     new_value  text,
     changed_at timestamptz NOT NULL DEFAULT now(),
-    changed_by text NOT NULL DEFAULT current_user
+    changed_by text NOT NULL DEFAULT current_user,
+    prev_hash  text NOT NULL DEFAULT 'GENESIS',
+    row_hash   text NOT NULL DEFAULT ''
 );
 
 CREATE INDEX idx_audit_log_record ON audit_log(table_name, record_key, changed_at DESC);
@@ -177,10 +224,51 @@ CREATE TRIGGER voter_touch
 
 CREATE FUNCTION audit_voter_status() RETURNS trigger
 LANGUAGE plpgsql AS $$
+DECLARE
+    v_prev_hash  text;
+    v_changed_at timestamptz := clock_timestamp();
+    v_changed_by text := current_user;
+    v_iso        text;
+    v_row_hash   text;
 BEGIN
     IF OLD.status IS DISTINCT FROM NEW.status THEN
-        INSERT INTO audit_log(table_name, record_key, old_value, new_value)
-        VALUES ('voter', NEW.epic, OLD.status::text, NEW.status::text);
+        SELECT row_hash INTO v_prev_hash
+        FROM audit_log
+        ORDER BY audit_id DESC
+        LIMIT 1;
+
+        IF v_prev_hash IS NULL OR v_prev_hash = '' THEN
+            v_prev_hash := 'GENESIS';
+        END IF;
+
+        v_iso := to_char(v_changed_at AT TIME ZONE 'UTC', 'YYYY-MM-DD"T"HH24:MI:SS.US"Z"');
+        v_row_hash := encode(
+            sha256(
+                convert_to(
+                    concat_ws(
+                        '|',
+                        v_prev_hash,
+                        'voter',
+                        NEW.epic,
+                        coalesce(OLD.status::text, ''),
+                        coalesce(NEW.status::text, ''),
+                        v_iso,
+                        v_changed_by
+                    ),
+                    'UTF8'
+                )
+            ),
+            'hex'
+        );
+
+        INSERT INTO audit_log(
+            table_name, record_key, old_value, new_value,
+            changed_at, changed_by, prev_hash, row_hash
+        )
+        VALUES (
+            'voter', NEW.epic, OLD.status::text, NEW.status::text,
+            v_changed_at, v_changed_by, v_prev_hash, v_row_hash
+        );
     END IF;
     RETURN NEW;
 END;
@@ -322,6 +410,13 @@ BEGIN
         RAISE EXCEPTION 'No BLO is assigned to voter %; administrator must allocate a BLO first', v.epic;
     END IF;
 
+    IF EXISTS (
+        SELECT 1 FROM verification_request
+        WHERE epic = v.epic AND status = 'OPEN' AND form_id <> p_form
+    ) THEN
+        RAISE EXCEPTION 'Voter % already has an open verification request awaiting review', v.epic;
+    END IF;
+
     INSERT INTO verification_request(form_id, epic, blo_id)
     VALUES (p_form, v.epic, v.assigned_blo_id)
     ON CONFLICT (form_id) DO UPDATE SET form_id = EXCLUDED.form_id
@@ -370,17 +465,13 @@ BEGIN
             acceptability = 'ACCEPTABLE'
         WHERE epic = r.epic;
     ELSE
-        UPDATE voter
-        SET status        = 'REJECTED',
-            acceptability = 'UNACCEPTABLE'
-        WHERE epic = r.epic;
-
+        -- Safety rule: rejecting a request leaves the voter's roll record unchanged.
         INSERT INTO voter_notification(epic, request_id, title, message)
         VALUES (
             r.epic,
             p_request,
-            'Verification Rejected',
-            format('Your verification request #%s was rejected. Reason: %s', p_request, trim(p_report))
+            'Request Rejected — Roll Record Unchanged',
+            format('Your verification request #%s was rejected. Your existing electoral roll record remains unchanged. Reason: %s', p_request, trim(p_report))
         );
     END IF;
 END;
@@ -579,7 +670,7 @@ REVOKE ALL ON ALL TABLES IN SCHEMA public FROM PUBLIC;
 REVOKE ALL ON ALL FUNCTIONS IN SCHEMA public FROM PUBLIC;
 
 -- Voter role: read own roll context and invoke voter submission/migration workflows
-GRANT SELECT ON voter, part, section, enumeration_form, migration_record, verification_request, voter_notification TO voter_role;
+GRANT SELECT ON voter, part, section, enumeration_form, migration_record, verification_request, voter_notification, rule_settings TO voter_role;
 GRANT INSERT, UPDATE ON enumeration_form, verification_request TO voter_role;
 GRANT UPDATE ON voter_notification TO voter_role;
 GRANT INSERT ON migration_record TO voter_role;
@@ -594,7 +685,7 @@ GRANT EXECUTE ON FUNCTION
 TO voter_role;
 
 -- BLO role: read assigned voters/requests and submit field verification outcomes
-GRANT SELECT ON v_blo_assigned_voters, verification_request, enumeration_form, voter, migration_record, part, section, blo, voter_notification TO blo_role;
+GRANT SELECT ON v_blo_assigned_voters, verification_request, enumeration_form, voter, migration_record, part, section, blo, voter_notification, rule_settings, duplicate_review, household_review TO blo_role;
 GRANT UPDATE ON verification_request, voter, blo TO blo_role;
 GRANT INSERT ON audit_log, voter_notification TO blo_role;
 GRANT USAGE, SELECT ON SEQUENCE audit_log_audit_id_seq, voter_notification_notification_id_seq TO blo_role;

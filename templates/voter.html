@@ -1,144 +1,233 @@
 {% extends 'base.html' %}
 {% block body %}
-<h1 class="h3 mb-3">Voter Dashboard</h1>
-
-<div class="card mb-4 shadow-sm">
-  <div class="card-body">
-    <h2 class="h5">Voter Record (D1)</h2>
-    <p class="mb-1">
-      <strong>{{ voter.name }}</strong> (EPIC: <code>{{ voter.epic }}</code>) —
-      <span class="badge bg-secondary">{{ voter.status }}</span>
-      {% if voter.acceptability == 'ACCEPTABLE' %}
-        <span class="badge bg-success">Acceptability: ACCEPTABLE</span>
-      {% elif voter.acceptability == 'UNACCEPTABLE' %}
-        <span class="badge bg-danger">Acceptability: UNACCEPTABLE</span>
-      {% else %}
-        <span class="badge bg-secondary">Acceptability: UNREVIEWED</span>
-      {% endif %}
-    </p>
-    <p class="text-muted small mb-0">
-      Part {{ voter.part_no }} ({{ voter.booth_name }}), Section {{ voter.section_no }} ({{ voter.section_name }}) |
-      House: {{ voter.house_no or 'N/A' }} | Age: {{ voter.age }} | Gender: {{ voter.gender }} |
-      Assigned BLO: {{ voter.blo_name or 'Not yet assigned' }}
+<div class="page-header">
+  <div>
+    <div class="eyebrow">Electoral Roll Entry &middot; <span class="mono">{{ voter.epic }}</span></div>
+    <h1>{{ voter.name }}</h1>
+    <p class="muted small mb-0">
+      Part {{ voter.part_no }} ({{ voter.booth_name }}) &middot; Section {{ voter.section_no }} ({{ voter.section_name }}) &middot;
+      House <span class="mono">{{ voter.house_no or 'N/A' }}</span> &middot;
+      Age {{ voter.age }} &middot; Gender {{ voter.gender }} &middot;
+      Officer: {{ voter.blo_name or 'Not yet assigned' }}
     </p>
   </div>
-</div>
-
-<div class="card mb-4 shadow-sm {% if unread_count > 0 %}border-danger{% endif %}">
-  <div class="card-body">
-    <div class="d-flex justify-content-between align-items-center mb-2">
-      <h2 class="h5 m-0">Profile Notifications</h2>
-      {% if unread_count > 0 %}
-        <span class="badge bg-danger">{{ unread_count }} unread</span>
-      {% else %}
-        <span class="badge bg-secondary">All caught up</span>
-      {% endif %}
-    </div>
-    {% if notifications %}
-      <div class="list-group">
-        {% for n in notifications %}
-          <div class="list-group-item {% if not n.is_read %}list-group-item-danger{% endif %} d-flex justify-content-between align-items-start gap-3">
-            <div>
-              <div class="fw-semibold">
-                {{ n.title }}
-                {% if not n.is_read %}
-                  <span class="badge bg-danger ms-1">New</span>
-                {% endif %}
-              </div>
-              <div class="small mt-1">{{ n.message }}</div>
-              <div class="text-muted" style="font-size: 0.78rem;">{{ n.created_at }}</div>
-            </div>
-            {% if not n.is_read %}
-              <form method="post" action="/voter/notifications/{{ n.notification_id }}/read" class="m-0">
-                <button class="btn btn-sm btn-outline-secondary">Mark as read</button>
-              </form>
-            {% endif %}
-          </div>
-        {% endfor %}
-      </div>
+  <div class="btn-group">
+    {% if voter.status == 'VERIFIED' %}
+      <span class="badge badge-green">Status: Verified</span>
+    {% elif voter.status == 'REJECTED' %}
+      <span class="badge badge-red">Status: Rejected</span>
+    {% elif voter.status == 'MIGRATED' %}
+      <span class="badge badge-amber">Status: Migrated</span>
     {% else %}
-      <p class="text-muted small mb-0">No notifications right now.</p>
+      <span class="badge badge-amber">Status: Pending</span>
+    {% endif %}
+
+    {% if voter.acceptability == 'ACCEPTABLE' %}
+      <span class="badge badge-green">Acceptability: ACCEPTABLE</span>
+    {% elif voter.acceptability == 'UNACCEPTABLE' %}
+      <span class="badge badge-red">Acceptability: UNACCEPTABLE</span>
+    {% else %}
+      <span class="badge">Acceptability: UNREVIEWED</span>
     {% endif %}
   </div>
 </div>
 
-<div class="row g-4 mb-4">
-  <div class="col-md-6">
-    <div class="card shadow-sm h-100">
-      <div class="card-body">
-        <h2 class="h5">1.0 Submit Enumeration Form</h2>
-        <p class="text-muted small">Validated against D1 (Process 2.1) and forwarded to your BLO (Process 2.2).</p>
-        <form method="post" action="/voter/form" class="d-grid gap-2">
-          <label class="form-label mb-0">Full Name
-            <input class="form-control" name="name" value="{{ voter.name }}" placeholder="Full name">
-          </label>
-          <label class="form-label mb-0">Age (18–120)
-            <input class="form-control" name="age" value="{{ voter.age }}" placeholder="Age">
-          </label>
-          <label class="form-label mb-0">House Number
-            <input class="form-control" name="house_no" value="{{ voter.house_no }}" placeholder="House number">
-          </label>
-          <button class="btn btn-primary mt-2">Submit Enumeration Form</button>
-        </form>
-      </div>
-    </div>
+<!-- Decision Trace Timeline (own record only) -->
+<section class="panel" aria-labelledby="trace-heading">
+  <div class="panel-header">
+    <h2 id="trace-heading" class="mb-0">Decision Trace Timeline</h2>
+    <span class="small muted">Own record only</span>
   </div>
 
-  <div class="col-md-6">
-    <div class="card shadow-sm h-100">
-      <div class="card-body">
-        <h2 class="h5">4.0 Report Migration</h2>
-        <p class="text-muted small">Recorded in D4 and applied when the SIR Administrator approves a roll update (Process 5.0).</p>
-        <form method="post" action="/voter/migration" class="d-grid gap-2">
-          <label class="form-label mb-0">Current Address
-            <input class="form-control" name="from_address" value="{{ voter.house_no }}" placeholder="Current address" required>
-          </label>
-          <label class="form-label mb-0">New Address
-            <input class="form-control" name="to_address" placeholder="New address" required>
-          </label>
-          <button class="btn btn-secondary mt-2">Report Migration</button>
-        </form>
-      </div>
-    </div>
+  {% if traces %}
+    <ol class="timeline">
+      {% for t in traces %}
+        {% set trace = t.decision_trace or {} %}
+        {% set item_cls = 'is-pass' if t.status == 'VERIFIED' else ('is-reject' if t.status == 'REJECTED' else 'is-review') %}
+        <li class="timeline-item {{ item_cls }}">
+          <div class="row-between">
+            <div class="timeline-title">
+              Request <span class="mono">#{{ t.request_id }}</span> (Form <span class="mono">#{{ t.form_id }}</span>)
+            </div>
+            {% if t.status == 'VERIFIED' %}
+              <span class="badge badge-green">Verified</span>
+            {% elif t.status == 'REJECTED' %}
+              <span class="badge badge-red">Rejected — Record Unchanged</span>
+            {% else %}
+              <span class="badge badge-amber">Awaiting Officer Review</span>
+            {% endif %}
+          </div>
+          <div class="timeline-meta">
+            Submitted: {{ t.submitted_at }} &middot; Officer: {{ t.decided_by or t.blo_name }}
+            {% if t.completed_at %} &middot; Decided: {{ t.completed_at }}{% endif %}
+          </div>
+          <div class="timeline-body">
+            <div>
+              <strong>Submitted values:</strong>
+              Name: {{ t.payload.name }}, Age: {{ t.payload.age }}, House: <span class="mono">{{ t.payload.house_no or 'N/A' }}</span>
+            </div>
+            {% if trace %}
+              <div class="mt-1 small">
+                <strong>Rule settings used:</strong>
+                Name similarity &ge; <span class="mono">{{ ((trace.settings.name_similarity_threshold or 0.65) * 100) | round(0) | int }}%</span>,
+                Age tolerance &plusmn;<span class="mono">{{ trace.settings.age_tolerance if trace.settings else 2 }}</span> yrs.
+                &middot;
+                <strong>Tree result:</strong>
+                <span class="mono">{{ trace.label }}</span>
+                (similarity <span class="mono">{{ ((trace.compared.name_similarity or 0) * 100) | round(0) | int }}%</span>,
+                 age diff <span class="mono">{{ trace.compared.age_diff or 0 }}</span> yrs).
+              </div>
+              {% if trace.reasons %}
+                <div class="mt-1 small muted">{{ trace.reasons | join('; ') }}</div>
+              {% endif %}
+            {% endif %}
+            {% if t.field_report %}
+              <div class="mt-1 small"><strong>Outcome note:</strong> {{ t.field_report }}</div>
+            {% endif %}
+          </div>
+        </li>
+      {% endfor %}
+    </ol>
+  {% else %}
+    <p class="muted small mb-0">No revision requests have been evaluated yet. Submit an enumeration form below to generate a decision trace.</p>
+  {% endif %}
+</section>
+
+{% if notifications %}
+<section class="panel" aria-labelledby="notif-heading">
+  <div class="panel-header">
+    <h2 id="notif-heading" class="mb-0">Profile Notifications</h2>
+    {% if unread_count > 0 %}
+      <span class="badge badge-red">{{ unread_count }} unread</span>
+    {% else %}
+      <span class="badge">All caught up</span>
+    {% endif %}
   </div>
+  <div class="form-stack">
+    {% for n in notifications %}
+      <div class="panel-subtle mb-0 row-between" {% if not n.is_read %}style="border-left: 3px solid var(--status-red-ink);"{% endif %}>
+        <div>
+          <div style="font-weight: 600;">
+            {{ n.title }}
+            {% if not n.is_read %}<span class="badge badge-red">New</span>{% endif %}
+          </div>
+          <div class="small mt-1">{{ n.message }}</div>
+          <div class="mono muted" style="font-size: 0.74rem; margin-top: 0.25rem;">{{ n.created_at }}</div>
+        </div>
+        {% if not n.is_read %}
+          <form method="post" action="/voter/notifications/{{ n.notification_id }}/read" class="mb-0">
+            <button class="btn btn-quiet btn-sm" type="submit">Mark as read</button>
+          </form>
+        {% endif %}
+      </div>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
+
+<!-- Forms -->
+<div class="grid-2">
+  <section class="panel mb-0">
+    <div class="panel-header">
+      <h2 class="mb-0">Submit Enumeration Form</h2>
+      <span class="mono small muted">1.0 &rarr; 2.1</span>
+    </div>
+    {% if has_open_request %}
+      <div class="alert alert-warning mb-1">
+        You already have an open verification request awaiting officer review.
+        Only one open request is allowed per voter.
+      </div>
+    {% endif %}
+    <p class="muted small">
+      Any name or address change, or any check flagged by the decision tree, is routed to an officer for review.
+    </p>
+    <form method="post" action="/voter/form" class="form-stack">
+      <label class="field">
+        Full Name
+        <input name="name" value="{{ voter.name }}" placeholder="Full name" {% if has_open_request %}disabled{% endif %}>
+      </label>
+      <label class="field">
+        Age (18–120)
+        <input name="age" value="{{ voter.age }}" placeholder="Age" {% if has_open_request %}disabled{% endif %}>
+      </label>
+      <label class="field">
+        House Number
+        <input name="house_no" class="mono" value="{{ voter.house_no }}" placeholder="House number" {% if has_open_request %}disabled{% endif %}>
+      </label>
+      <button class="btn mt-1" type="submit" {% if has_open_request %}disabled{% endif %}>Submit Enumeration Form</button>
+    </form>
+  </section>
+
+  <section class="panel mb-0">
+    <div class="panel-header">
+      <h2 class="mb-0">Report Migration</h2>
+      <span class="mono small muted">4.0</span>
+    </div>
+    <p class="muted small">
+      Recorded in D4 and applied only when the administrator approves a scheduled electoral roll update.
+    </p>
+    <form method="post" action="/voter/migration" class="form-stack">
+      <label class="field">
+        Current Address
+        <input name="from_address" class="mono" value="{{ voter.house_no }}" placeholder="Current address" required>
+      </label>
+      <label class="field">
+        New Address
+        <input name="to_address" class="mono" placeholder="New address" required>
+      </label>
+      <button class="btn btn-outline mt-1" type="submit">Report Migration</button>
+    </form>
+  </section>
 </div>
 
-<div class="row g-4">
-  <div class="col-md-6">
-    <h2 class="h5">Enumeration Form Acknowledgements (D2)</h2>
-    <table class="table table-sm table-bordered bg-white">
-      <thead><tr><th>Form #</th><th>Status</th><th>Details / Feedback</th></tr></thead>
-      <tbody>
-        {% for f in forms %}
-          <tr>
-            <td>#{{ f.form_id }}</td>
-            <td>{{ f.status }}</td>
-            <td>{{ f.error_reason or ('Name: ' ~ (f.payload.name or '') ~ ', Age: ' ~ (f.payload.age or '')) }}</td>
-          </tr>
-        {% else %}
-          <tr><td colspan="3" class="text-muted">No enumeration forms submitted yet.</td></tr>
-        {% endfor %}
-      </tbody>
-    </table>
-  </div>
+<div class="grid-2 mt-2">
+  <section>
+    <h2 class="mb-1">Form Acknowledgements</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Form</th><th>Status</th><th>Details</th></tr></thead>
+        <tbody>
+          {% for f in forms %}
+            <tr>
+              <td class="mono">#{{ f.form_id }}</td>
+              <td>
+                {% if f.status == 'VALID' %}
+                  <span class="badge badge-green">Valid</span>
+                {% elif f.status == 'INVALID' %}
+                  <span class="badge badge-red">Invalid</span>
+                {% else %}
+                  <span class="badge">{{ f.status }}</span>
+                {% endif %}
+              </td>
+              <td class="small">{{ f.error_reason or ('Name: ' ~ (f.payload.name or '') ~ ', Age: ' ~ (f.payload.age or '')) }}</td>
+            </tr>
+          {% else %}
+            <tr><td colspan="3" class="muted">No enumeration forms submitted yet.</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </section>
 
-  <div class="col-md-6">
-    <h2 class="h5">Migration Records (D4)</h2>
-    <table class="table table-sm table-bordered bg-white">
-      <thead><tr><th>ID</th><th>From</th><th>To</th><th>Applied</th></tr></thead>
-      <tbody>
-        {% for m in migrations %}
-          <tr>
-            <td>#{{ m.migration_id }}</td>
-            <td>{{ m.from_address }}</td>
-            <td>{{ m.to_address }}</td>
-            <td>{{ m.applied_at or 'Pending roll update' }}</td>
-          </tr>
-        {% else %}
-          <tr><td colspan="4" class="text-muted">No migration records submitted yet.</td></tr>
-        {% endfor %}
-      </tbody>
-    </table>
-  </div>
+  <section>
+    <h2 class="mb-1">Migration Records</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>ID</th><th>From</th><th>To</th><th>Applied</th></tr></thead>
+        <tbody>
+          {% for m in migrations %}
+            <tr>
+              <td class="mono">#{{ m.migration_id }}</td>
+              <td class="mono">{{ m.from_address }}</td>
+              <td class="mono">{{ m.to_address }}</td>
+              <td class="small">{{ m.applied_at or 'Pending update' }}</td>
+            </tr>
+          {% else %}
+            <tr><td colspan="4" class="muted">No migration records submitted yet.</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </section>
 </div>
 {% endblock %}

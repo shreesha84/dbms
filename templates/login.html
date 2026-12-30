@@ -1,38 +1,64 @@
 {% extends 'base.html' %}
 {% block body %}
-<div class="row g-4">
-  <div class="col-md-6">
-    <div class="card shadow-sm">
-      <div class="card-body">
-        <h1 class="h4 mb-3">Sign in</h1>
-        <form method="post" action="/login" class="d-grid gap-3">
-          <div>
-            <label class="form-label" for="username">Username</label>
-            <input id="username" name="username" class="form-control" required>
-          </div>
-          <div>
-            <label class="form-label" for="password">Password</label>
-            <input id="password" name="password" type="password" class="form-control" required>
-          </div>
-          <button class="btn btn-primary">Sign in</button>
-        </form>
-      </div>
+<div class="login-grid">
+  <div>
+    <div class="eyebrow">Electoral Roll Verification</div>
+    <h1>A transparent register for every revision decision.</h1>
+    <p class="mt-2">
+      ECINET helps you use the electoral roll. Ours is a glass box that shows how a decision
+      about it is made, and lets you test a rule before using it.
+    </p>
+
+    <div class="panel-subtle mt-2">
+      <h3 class="mb-1">What you can inspect here</h3>
+      <ul class="small mb-0" style="padding-left: 1.15rem; margin-top: 0.35rem;">
+        <li><strong>Decision trace:</strong> submitted values, rule thresholds, model output, officer decision, and timestamp.</li>
+        <li><strong>Rule simulator:</strong> test threshold changes without modifying a single voter record.</li>
+        <li><strong>Duplicate finder:</strong> side-by-side comparison scored by machine learning, decided by a person.</li>
+        <li><strong>Unusual household check:</strong> advisory flags for officers to review.</li>
+        <li><strong>Audit hash chain:</strong> one-click verification of historical status transitions.</li>
+      </ul>
+    </div>
+
+    <div class="panel mt-2">
+      <h2 class="mb-1">Public EPIC status lookup</h2>
+      <p class="muted small">Check verification status using an EPIC number. Voter names are intentionally omitted from public lookup.</p>
+      <form method="get" action="/voter/status" class="form-stack">
+        <label class="field" for="epic">
+          EPIC Number
+          <input id="epic" name="epic" class="mono" placeholder="e.g. DEM0000001" required>
+        </label>
+        <div>
+          <button class="btn btn-outline" type="submit">Look up status</button>
+        </div>
+      </form>
     </div>
   </div>
 
-  <div class="col-md-6">
-    <div class="card shadow-sm">
-      <div class="card-body">
-        <h2 class="h4 mb-3">Voter status lookup</h2>
-        <p class="text-muted small">Check verification and electoral-roll status by EPIC number.</p>
-        <form method="get" action="/voter/status" class="d-grid gap-3">
-          <div>
-            <label class="form-label" for="epic">EPIC Number</label>
-            <input id="epic" name="epic" class="form-control" placeholder="e.g. DEM0000001" required>
-          </div>
-          <button class="btn btn-outline-primary">Look up status</button>
-        </form>
-      </div>
+  <div class="panel">
+    <div class="panel-header">
+      <h2 class="mb-0">Sign in</h2>
+      <span class="mono small muted">Voter · BLO · Admin</span>
+    </div>
+    <form method="post" action="/login" class="form-stack">
+      <label class="field" for="username">
+        Username
+        <input id="username" name="username" autocomplete="username" required>
+      </label>
+      <label class="field" for="password">
+        Password
+        <input id="password" name="password" type="password" autocomplete="current-password" required>
+      </label>
+      <button class="btn mt-1" type="submit">Sign in to register</button>
+    </form>
+
+    <div class="mt-3 pt-2" style="border-top: 1px solid var(--rule); padding-top: 0.85rem;">
+      <p class="small muted mb-1"><strong>Demo accounts (pseudonymised roll)</strong></p>
+      <p class="small mono muted mb-0">
+        admin / admin123<br>
+        blo1 / blo1123 &middot; blo2 / blo2123<br>
+        voter1 .. voter10 / voter123
+      </p>
     </div>
   </div>
 </div>

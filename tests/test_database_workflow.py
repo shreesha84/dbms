@@ -49,7 +49,7 @@ def _fake_request(path: str = "/", session: dict | None = None) -> Request:
 def test_login_page_and_protected_routes():
     resp = home(_fake_request("/"))
     assert resp.status_code == 200
-    assert "SIR Management System" in resp.body.decode("utf-8")
+    assert "SIR Public Register" in resp.body.decode("utf-8")
 
     dash = dashboard(_fake_request("/dashboard"))
     assert dash.status_code == 303
@@ -266,7 +266,7 @@ def test_database_role_permissions():
 
 
 @dbtest
-def test_rejection_sets_unacceptable_and_creates_voter_notification():
+def test_rejection_leaves_voter_unchanged_and_creates_notification():
     with psycopg.connect(DSN) as conn:
         conn.execute("INSERT INTO part VALUES (105, 174, 'Notify Booth') ON CONFLICT DO NOTHING")
         conn.execute("INSERT INTO section VALUES (105, 1, 'Notify Section') ON CONFLICT DO NOTHING")
@@ -287,19 +287,30 @@ def test_rejection_sets_unacceptable_and_creates_voter_notification():
         assert conn.execute("SELECT fn_validate_form(%s)", (form_id,)).fetchone()[0] == "VALID"
         req_id = conn.execute("SELECT fn_send_verification_request(%s)", (form_id,)).fetchone()[0]
 
+        # Only one open request per voter is allowed
+        form_id_2 = conn.execute(
+            "SELECT fn_submit_form(%s, %s::jsonb)",
+            (epic, '{"name":"Second Try","age":40,"house_no":"N-1"}'),
+        ).fetchone()[0]
+        assert conn.execute("SELECT fn_validate_form(%s)", (form_id_2,)).fetchone()[0] == "VALID"
+        with pytest.raises(psycopg.Error):
+            with conn.transaction():
+                conn.execute("SELECT fn_send_verification_request(%s)", (form_id_2,))
+
         conn.execute(
-            "SELECT fn_record_verification(%s, false, '[AI Decision Tree — UNACCEPTABLE] Name mismatch')",
+            "SELECT fn_record_verification(%s, false, 'Name mismatch during officer review')",
             (req_id,),
         )
-        row = conn.execute("SELECT status, acceptability FROM voter WHERE epic = %s", (epic,)).fetchone()
-        assert row == ("REJECTED", "UNACCEPTABLE")
+        # Safety rule: rejecting leaves voter's roll record completely unchanged!
+        row = conn.execute("SELECT name, status, acceptability FROM voter WHERE epic = %s", (epic,)).fetchone()
+        assert row == ("Notify Voter", "PENDING", "UNREVIEWED")
 
         notif = conn.execute(
             "SELECT title, message, is_read FROM voter_notification WHERE epic = %s AND request_id = %s",
             (epic, req_id),
         ).fetchone()
         assert notif is not None
-        assert notif[0] == "Verification Rejected"
+        assert "Unchanged" in notif[0]
         assert "Name mismatch" in notif[1]
         assert notif[2] is False
 

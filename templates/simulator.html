@@ -1,0 +1,130 @@
+{% extends 'base.html' %}
+{% block body %}
+<div class="page-header">
+  <div>
+    <div class="eyebrow">Step 4 &middot; Read-Only What-If Analysis</div>
+    <h1>Rule Simulator</h1>
+    <p class="muted small mb-0">{{ result.note }}</p>
+  </div>
+  <a href="/dashboard" class="btn btn-quiet btn-sm">Back to Register</a>
+</div>
+
+<section class="panel">
+  <div class="panel-header">
+    <h2 class="mb-0">Test Thresholds</h2>
+    <span class="small muted">Active saved rules: <span class="mono">{{ (settings.name_similarity_threshold * 100) | round(0) | int }}%</span> / &plusmn;<span class="mono">{{ settings.age_tolerance }}</span> yrs</span>
+  </div>
+  <form method="post" action="/admin/simulator" class="grid-2" style="align-items: end;">
+    <label class="field">
+      Name similarity threshold (<span class="mono">{{ '%.2f' | format(threshold) }}</span>)
+      <input name="name_similarity_threshold" type="number" step="0.05" min="0" max="1" value="{{ '%.2f' | format(threshold) }}" required>
+    </label>
+    <label class="field">
+      Age tolerance (&plusmn; years)
+      <input name="age_tolerance" type="number" min="0" max="20" value="{{ tolerance }}" required>
+    </label>
+    <div>
+      <button class="btn" type="submit">Run Simulation</button>
+    </div>
+    <div class="small muted">
+      Uses the exact same scikit-learn DecisionTreeClassifier and routing checks as production.
+    </div>
+  </form>
+</section>
+
+<section class="grid-4">
+  <div class="stat-card">
+    <div class="stat-value">{{ result.total_requests }}</div>
+    <div class="stat-label">Test change requests</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-value" style="color: var(--status-green-ink);">{{ result.passed }}</div>
+    <div class="stat-label">Would pass automatically</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-value" style="color: var(--status-amber-ink);">{{ result.review }}</div>
+    <div class="stat-label">Sent to officer review</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-value">
+      {% if result.total_requests %}
+        {{ (result.review / result.total_requests * 100) | round(0) | int }}%
+      {% else %}0%{% endif %}
+    </div>
+    <div class="stat-label">Review rate</div>
+  </div>
+</section>
+
+<div class="grid-2">
+  <section class="panel">
+    <h2 class="mb-1">By Gender</h2>
+    <div class="progress-list">
+      {% for g, stats in result.by_gender.items() %}
+        {% set t = stats.total if stats.total > 0 else 1 %}
+        {% set p_pass = (stats.passed / t * 100) | round(1) %}
+        {% set p_rev = (stats.review / t * 100) | round(1) %}
+        <div>
+          <div class="progress-row-head">
+            <strong>{{ 'Male (M)' if g == 'M' else ('Female (F)' if g == 'F' else 'Third Gender (T)') }}</strong>
+            <span class="mono small muted">{{ stats.passed }} passed &middot; {{ stats.review }} review ({{ stats.total }} total)</span>
+          </div>
+          <div class="bar-track">
+            <div class="bar-green" style="width: {{ p_pass }}%;"></div>
+            <div class="bar-amber" style="width: {{ p_rev }}%;"></div>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2 class="mb-1">By Age Band</h2>
+    <div class="progress-list">
+      {% for band, stats in result.by_age_band.items() %}
+        {% set t = stats.total if stats.total > 0 else 1 %}
+        {% set p_pass = (stats.passed / t * 100) | round(1) %}
+        {% set p_rev = (stats.review / t * 100) | round(1) %}
+        <div>
+          <div class="progress-row-head">
+            <strong>{{ band }} yrs</strong>
+            <span class="mono small muted">{{ stats.passed }} passed &middot; {{ stats.review }} review ({{ stats.total }} total)</span>
+          </div>
+          <div class="bar-track">
+            <div class="bar-green" style="width: {{ p_pass }}%;"></div>
+            <div class="bar-amber" style="width: {{ p_rev }}%;"></div>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  </section>
+</div>
+
+{% if result.sample_reviews %}
+<section class="mt-2">
+  <h2 class="mb-1">Sample Cases Sent to Officer Review</h2>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>EPIC</th><th>Scenario</th><th>Tree Label</th><th class="num">Sim.</th><th class="num">Age Diff</th><th>Reason</th></tr></thead>
+      <tbody>
+        {% for s in result.sample_reviews %}
+          <tr>
+            <td class="mono">{{ s.epic }}</td>
+            <td class="small">{{ s.scenario }}</td>
+            <td>
+              {% if s.tree_label == 'ACCEPTABLE' %}
+                <span class="badge badge-amber">Change Review</span>
+              {% else %}
+                <span class="badge badge-red">UNACCEPTABLE</span>
+              {% endif %}
+            </td>
+            <td class="num">{{ (s.name_similarity * 100) | round(0) | int }}%</td>
+            <td class="num">{{ s.age_diff }}</td>
+            <td class="small">{{ s.reasons | join('; ') }}</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endif %}
+{% endblock %}

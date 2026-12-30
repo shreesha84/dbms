@@ -1,0 +1,495 @@
+serial_no,epic,section_no,section_name,name,relation_type,relation_name,house_no,age,gender
+1,DEM0000001,1,Guru Murthy Reddy House Opposite Houses.,Aryan Maharaj,Husbands,Udant Dewan,18/196,56,F
+2,DEM0000002,1,Guru Murthy Reddy House Opposite Houses.,Ayushman Chander,Husbands,Viraj Tiwari,08/38,54,F
+3,DEM0000003,1,Guru Murthy Reddy House Opposite Houses.,Thomas Sen,Fathers,Abeer Dutta,65/423,51,M
+4,DEM0000004,1,Guru Murthy Reddy House Opposite Houses.,Harsh Chanda,Husbands,Gunbir Parmer,H.No. 94,44,F
+5,DEM0000005,1,Guru Murthy Reddy House Opposite Houses.,Tripti Yadav,Husbands,Kritika Brar,49/59,34,F
+6,DEM0000006,1,Guru Murthy Reddy House Opposite Houses.,Ekaraj Bath,Fathers,Bimala Buch,164,33,M
+7,DEM0000007,1,Guru Murthy Reddy House Opposite Houses.,Janya Gaba,Husbands,Isha Kadakia,41/928,62,F
+8,DEM0000008,1,Guru Murthy Reddy House Opposite Houses.,Nihal Shere,Fathers,Anamika Kanda,50/305,62,M
+9,DEM0000009,1,Guru Murthy Reddy House Opposite Houses.,Amrita Bhatti,Husbands,Divya Kala,76/724,58,F
+10,DEM0000010,1,Guru Murthy Reddy House Opposite Houses.,Yatin Yohannan,Fathers,Priya Rastogi,H.No. 32,57,M
+11,DEM0000011,1,Guru Murthy Reddy House Opposite Houses.,Gavin Batta,Husbands,Michael Dutta,69/166,46,F
+12,DEM0000012,1,Guru Murthy Reddy House Opposite Houses.,Zayan Apte,Fathers,Amara Oak,H.No. 462,46,M
+13,DEM0000013,1,Guru Murthy Reddy House Opposite Houses.,Aarush Lall,Fathers,Yashica Cherian,48/932,46,M
+14,DEM0000014,1,Guru Murthy Reddy House Opposite Houses.,Neel Zacharia,Fathers,Ekiya Suresh,H.No. 154,44,M
+15,DEM0000015,1,Guru Murthy Reddy House Opposite Houses.,Dalbir Khosla,Fathers,Frederick Sunder,H.No. 822,43,M
+16,DEM0000016,1,Guru Murthy Reddy House Opposite Houses.,Noah Lanka,Husbands,Siddharth Zacharia,34/657,40,F
+17,DEM0000017,1,Guru Murthy Reddy House Opposite Houses.,Jai Kota,Fathers,Devansh Nigam,H.No. 983,39,M
+18,DEM0000018,1,Guru Murthy Reddy House Opposite Houses.,Abhimanyu Bobal,Fathers,Veer Bir,H.No. 518,32,F
+19,DEM0000019,1,Guru Murthy Reddy House Opposite Houses.,Arya Sunder,Fathers,Kevin Solanki,763,27,M
+20,DEM0000020,1,Guru Murthy Reddy House Opposite Houses.,Gunbir Sankar,Fathers,Pallavi Roy,01,27,M
+21,DEM0000021,1,Guru Murthy Reddy House Opposite Houses.,Neha Nori,Fathers,Yuvraj Handa,872,60,M
+22,DEM0000022,1,Guru Murthy Reddy House Opposite Houses.,Qadim Mallick,Husbands,Zaid Borra,81,54,F
+23,DEM0000023,1,Guru Murthy Reddy House Opposite Houses.,Alexander Chander,Husbands,Ojas Ray,73,51,F
+24,DEM0000024,1,Guru Murthy Reddy House Opposite Houses.,Daniel Gala,Husbands,Aarnav Ramakrishnan,H.No. 74,43,F
+25,DEM0000025,1,Guru Murthy Reddy House Opposite Houses.,Vidhi Dubey,Fathers,Chaman Kalla,H.No. 980,34,F
+26,DEM0000026,1,Guru Murthy Reddy House Opposite Houses.,Dakshesh Bedi,Fathers,Yadavi Wali,081,32,F
+27,DEM0000027,1,Guru Murthy Reddy House Opposite Houses.,Ekapad Bir,Fathers,Netra Dar,39/90,29,M
+28,DEM0000028,1,Guru Murthy Reddy House Opposite Houses.,Oni Virk,Others,Advika Jayaraman,53/462,44,M
+29,DEM0000029,1,Guru Murthy Reddy House Opposite Houses.,Tanvi Mutti,Fathers,Aditya Shanker,91/18,35,F
+30,DEM0000030,1,Guru Murthy Reddy House Opposite Houses.,Yashawini Lanka,Husbands,Ikshita Biswas,542,76,F
+31,DEM0000031,1,Guru Murthy Reddy House Opposite Houses.,Chasmum Wadhwa,Fathers,Chandani Chawla,411,44,M
+32,DEM0000032,1,Guru Murthy Reddy House Opposite Houses.,Anita Manda,Fathers,Hemal Jani,48/740,53,M
+33,DEM0000033,1,Guru Murthy Reddy House Opposite Houses.,Pallavi Malhotra,Fathers,Aarush Nath,427,33,M
+34,DEM0000034,1,Guru Murthy Reddy House Opposite Houses.,Aditya Choudhury,Fathers,Manthan Banik,H.No. 98,31,M
+35,DEM0000035,1,Guru Murthy Reddy House Opposite Houses.,Qushi Datta,Husbands,Darika Patla,H.No. 533,36,F
+36,DEM0000036,1,Guru Murthy Reddy House Opposite Houses.,Irya Ray,Fathers,Warjas Gaba,602,43,M
+37,DEM0000037,1,Guru Murthy Reddy House Opposite Houses.,Nisha Kothari,Fathers,Nathaniel Chokshi,07,32,M
+38,DEM0000038,1,Guru Murthy Reddy House Opposite Houses.,Ryan Sharma,Husbands,Dalaja Kari,036,59,F
+39,DEM0000039,1,Guru Murthy Reddy House Opposite Houses.,Arya Boase,Fathers,Indali Upadhyay,85,58,M
+40,DEM0000040,1,Guru Murthy Reddy House Opposite Houses.,Jack Lal,Fathers,Alka Barad,H.No. 965,69,M
+41,DEM0000041,1,Guru Murthy Reddy House Opposite Houses.,Rajata Vaidya,Husbands,Lekha Gupta,H.No. 06,67,F
+42,DEM0000042,1,Guru Murthy Reddy House Opposite Houses.,Zinal Yohannan,Fathers,Januja Sankar,H.No. 595,36,M
+43,DEM0000043,1,Guru Murthy Reddy House Opposite Houses.,Charita Tripathi,Husbands,Nilima Narain,48,32,F
+44,DEM0000044,1,Guru Murthy Reddy House Opposite Houses.,Rehaan Salvi,Fathers,Owen Mitra,80,57,M
+45,DEM0000045,1,Guru Murthy Reddy House Opposite Houses.,Bhavini Kade,Husbands,Ekanta Shroff,73,58,F
+46,DEM0000046,1,Guru Murthy Reddy House Opposite Houses.,Omkaar Chad,Husbands,Yutika Nayak,H.No. 343,44,F
+47,DEM0000047,1,Guru Murthy Reddy House Opposite Houses.,Manan Bakshi,Fathers,Yash Soman,17/69,32,M
+48,DEM0000048,1,Guru Murthy Reddy House Opposite Houses.,Leena Talwar,Husbands,Yagnesh Divan,01/632,53,F
+49,DEM0000049,1,Guru Murthy Reddy House Opposite Houses.,Chandresh Krish,Husbands,Tanmayi Deol,88,55,F
+50,DEM0000050,1,Guru Murthy Reddy House Opposite Houses.,Saanvi Thaman,Fathers,Sanaya Dutt,77/434,49,M
+51,DEM0000051,1,Guru Murthy Reddy House Opposite Houses.,William Maharaj,Fathers,Faras Mangal,455,34,M
+52,DEM0000052,1,Guru Murthy Reddy House Opposite Houses.,Lakshit Dora,Fathers,Leela Dua,31/665,32,M
+53,DEM0000053,1,Guru Murthy Reddy House Opposite Houses.,Ojasvi Bhatia,Husbands,Osha Ramachandran,09/67,60,F
+54,DEM0000054,1,Guru Murthy Reddy House Opposite Houses.,Indira Misra,Fathers,Oni Yohannan,89/373,33,F
+55,DEM0000055,1,Guru Murthy Reddy House Opposite Houses.,Rajata Sunder,Fathers,Lopa Nayar,62/729,46,M
+56,DEM0000056,1,Guru Murthy Reddy House Opposite Houses.,Meera Bala,Husbands,Priya Deshmukh,20,39,F
+57,DEM0000057,1,Guru Murthy Reddy House Opposite Houses.,Ladli Narang,Fathers,Suhani Narain,H.No. 64,21,M
+58,DEM0000058,1,Guru Murthy Reddy House Opposite Houses.,Zayyan Bumb,Husbands,Anirudh Zacharia,H.No. 531,78,F
+59,DEM0000059,1,Guru Murthy Reddy House Opposite Houses.,Azaan Kota,Husbands,Anmol Dua,271,41,F
+60,DEM0000060,1,Guru Murthy Reddy House Opposite Houses.,Udyati Kunda,Husbands,Oliver Contractor,419,39,F
+61,DEM0000061,1,Guru Murthy Reddy House Opposite Houses.,Devika Prashad,Fathers,Rushil Borra,31/49,40,M
+62,DEM0000062,1,Guru Murthy Reddy House Opposite Houses.,Benjamin Palan,Fathers,Kamala Biswas,50/67,62,M
+63,DEM0000063,1,Guru Murthy Reddy House Opposite Houses.,Rachita Pathak,Husbands,Michael Saran,849,47,F
+64,DEM0000064,1,Guru Murthy Reddy House Opposite Houses.,Udyati Sarin,Fathers,Ekantika Korpal,H.No. 473,34,F
+65,DEM0000065,1,Guru Murthy Reddy House Opposite Houses.,Ladli Nayar,Husbands,Warda Nair,735,27,F
+66,DEM0000066,1,Guru Murthy Reddy House Opposite Houses.,Harini Mammen,Fathers,Advaith Varughese,136,47,M
+67,DEM0000067,1,Guru Murthy Reddy House Opposite Houses.,Wridesh Soni,Fathers,Sara Badal,H.No. 436,36,F
+68,DEM0000068,1,Guru Murthy Reddy House Opposite Houses.,Damini Pillay,Fathers,Hemangini Sandal,85/574,36,M
+69,DEM0000069,1,Guru Murthy Reddy House Opposite Houses.,Zayan Kashyap,Fathers,Reyansh Mutti,H.No. 823,33,M
+70,DEM0000070,1,Guru Murthy Reddy House Opposite Houses.,Veda Malhotra,Husbands,Harish Hari,H.No. 35,24,F
+71,DEM0000071,1,Guru Murthy Reddy House Opposite Houses.,Chasmum Atwal,Fathers,Anusha Bath,H.No. 842,24,M
+72,DEM0000072,1,Guru Murthy Reddy House Opposite Houses.,Harshil Arora,Husbands,Upasna Srinivas,52,38,F
+73,DEM0000073,1,Guru Murthy Reddy House Opposite Houses.,Zayyan Sridhar,Fathers,Dhruv Rattan,19,54,M
+74,DEM0000074,1,Guru Murthy Reddy House Opposite Houses.,Max Dixit,Husbands,Frederick Kothari,H.No. 869,88,F
+75,DEM0000075,1,Guru Murthy Reddy House Opposite Houses.,Lajita Seshadri,Fathers,Chameli Sanghvi,H.No. 99,28,M
+76,DEM0000076,1,Guru Murthy Reddy House Opposite Houses.,Hardik Johal,Fathers,Aishani Bumb,328,77,M
+77,DEM0000077,1,Guru Murthy Reddy House Opposite Houses.,Naksh Agate,Husbands,Shravya Singhal,H.No. 03,39,F
+78,DEM0000078,1,Guru Murthy Reddy House Opposite Houses.,Barkha Setty,Mothers,Vivaan Lalla,93/618,26,M
+79,DEM0000079,1,Guru Murthy Reddy House Opposite Houses.,Manthan Lata,Husbands,Ekbal Bhasin,499,72,F
+80,DEM0000080,1,Guru Murthy Reddy House Opposite Houses.,Reva Dash,Fathers,Daksha Rau,H.No. 88,50,M
+81,DEM0000081,1,Guru Murthy Reddy House Opposite Houses.,Raksha Buch,Fathers,Rachana Naidu,40/13,48,M
+82,DEM0000082,1,Guru Murthy Reddy House Opposite Houses.,Amruta Baria,Husbands,Upma Venkataraman,74/296,43,F
+83,DEM0000083,1,Guru Murthy Reddy House Opposite Houses.,Gavin Singhal,Husbands,Nilima Nath,H.No. 12,41,F
+84,DEM0000084,1,Guru Murthy Reddy House Opposite Houses.,Nisha Tandon,Fathers,Nandini Bansal,15,49,M
+85,DEM0000085,1,Guru Murthy Reddy House Opposite Houses.,Ekiya D’Alia,Husbands,Yoshita Agarwal,87/603,64,F
+86,DEM0000086,1,Guru Murthy Reddy House Opposite Houses.,Wishi Sathe,Fathers,Samar Loke,24/77,27,M
+87,DEM0000087,1,Guru Murthy Reddy House Opposite Houses.,Ayush Khatri,Husbands,Deepa Atwal,61/31,63,F
+88,DEM0000088,1,Guru Murthy Reddy House Opposite Houses.,Jacob Dube,Fathers,Bishakha Upadhyay,46/773,29,M
+89,DEM0000089,1,Guru Murthy Reddy House Opposite Houses.,Maanav Rajagopal,Fathers,Yashoda Deshpande,H.No. 465,26,F
+90,DEM0000090,1,Guru Murthy Reddy House Opposite Houses.,Aarnav Mandal,Husbands,Vrishti Dixit,87,51,F
+91,DEM0000091,1,Guru Murthy Reddy House Opposite Houses.,Gaurangi Purohit,Fathers,Ekanta Gulati,39/636,35,M
+92,DEM0000092,1,Guru Murthy Reddy House Opposite Houses.,Eesha Solanki,Husbands,Libni Doshi,02,31,F
+93,DEM0000093,1,Guru Murthy Reddy House Opposite Houses.,Harish Sarraf,Fathers,Tanmayi Aurora,26/217,62,M
+94,DEM0000094,1,Guru Murthy Reddy House Opposite Houses.,Hamsini Rao,Fathers,Falguni Walla,57,63,M
+95,DEM0000095,1,Guru Murthy Reddy House Opposite Houses.,Ekapad Keer,Fathers,Utkarsh Chana,11,28,M
+96,DEM0000096,1,Guru Murthy Reddy House Opposite Houses.,Ojas Mistry,Fathers,Chakradhar Nair,H.No. 455,37,F
+97,DEM0000097,1,Guru Murthy Reddy House Opposite Houses.,Madhav Konda,Fathers,Pranit Garde,196,37,M
+98,DEM0000098,1,Guru Murthy Reddy House Opposite Houses.,Widisha Dhar,Fathers,Triya Kumar,40,31,F
+99,DEM0000099,1,Guru Murthy Reddy House Opposite Houses.,Bhavna Dugar,Fathers,Riya Pai,46/47,76,M
+100,DEM0000100,1,Guru Murthy Reddy House Opposite Houses.,Rushil Rajagopalan,Husbands,Hredhaan Khalsa,95,68,F
+101,DEM0000101,1,Guru Murthy Reddy House Opposite Houses.,Chakrika Bains,Fathers,Anvi Anand,09/74,41,M
+102,DEM0000102,1,Guru Murthy Reddy House Opposite Houses.,Indira Kanda,Husbands,Zashil Devan,10/470,37,F
+103,DEM0000103,1,Guru Murthy Reddy House Opposite Houses.,Karan Chana,Fathers,Eta Sagar,328,34,F
+104,DEM0000104,1,Guru Murthy Reddy House Opposite Houses.,Yachana Mahajan,Husbands,Aarini Subramaniam,H.No. 51,40,F
+105,DEM0000105,1,Guru Murthy Reddy House Opposite Houses.,Faqid Dhaliwal,Fathers,Mekhala Pau,H.No. 604,51,M
+106,DEM0000106,1,Guru Murthy Reddy House Opposite Houses.,Suhani Pillay,Husbands,Lakshmi Prabhu,H.No. 370,46,F
+107,DEM0000107,1,Guru Murthy Reddy House Opposite Houses.,Timothy Bhatnagar,Fathers,Chasmum Rege,H.No. 200,41,M
+108,DEM0000108,1,Guru Murthy Reddy House Opposite Houses.,Waida D’Alia,Husbands,Wahab Yogi,675,35,F
+109,DEM0000109,1,Guru Murthy Reddy House Opposite Houses.,Mohammed Sachdeva,Others,Vrishti Reddy,H.No. 05,48,M
+110,DEM0000110,1,Guru Murthy Reddy House Opposite Houses.,Sachi Saxena,Fathers,Janani Chaudhary,58/506,41,M
+111,DEM0000111,1,Guru Murthy Reddy House Opposite Houses.,Ranveer Das,Husbands,Gavin Kala,90/053,40,F
+112,DEM0000112,1,Guru Murthy Reddy House Opposite Houses.,Samesh Biswas,Fathers,Tarak Kaul,H.No. 29,27,F
+113,DEM0000113,1,Guru Murthy Reddy House Opposite Houses.,Aradhana Dhillon,Husbands,Zashil Ghosh,H.No. 020,61,F
+114,DEM0000114,1,Guru Murthy Reddy House Opposite Houses.,Wazir Naik,Husbands,Owen Lanka,H.No. 268,29,F
+115,DEM0000115,1,Guru Murthy Reddy House Opposite Houses.,Devansh Soni,Husbands,Janaki Varghese,17/83,42,F
+116,DEM0000116,1,Guru Murthy Reddy House Opposite Houses.,Charvi Shanker,Fathers,Darsh Srinivas,61,31,F
+117,DEM0000117,1,Guru Murthy Reddy House Opposite Houses.,Sachi Borah,Husbands,Ekanta Divan,H.No. 249,34,F
+118,DEM0000118,1,Guru Murthy Reddy House Opposite Houses.,Lakshmi Wali,Husbands,Sudiksha Tiwari,61/18,28,F
+119,DEM0000119,1,Guru Murthy Reddy House Opposite Houses.,Qushi Seth,Fathers,Odika Nori,66,31,F
+120,DEM0000120,1,Guru Murthy Reddy House Opposite Houses.,Dhriti Sane,Fathers,Aadhya Prasad,711,28,F
+121,DEM0000121,1,Guru Murthy Reddy House Opposite Houses.,Girik Sankaran,Fathers,Kashish De,09/88,53,M
+122,DEM0000122,1,Guru Murthy Reddy House Opposite Houses.,Jason Roy,Husbands,Pallavi Behl,H.No. 94,47,F
+123,DEM0000123,1,Guru Murthy Reddy House Opposite Houses.,Hemang Tripathi,Fathers,Mohammed Subramaniam,158,75,M
+124,DEM0000124,1,Guru Murthy Reddy House Opposite Houses.,Ishwar Mallick,Fathers,Pushti Bal,40/24,41,M
+125,DEM0000125,1,Guru Murthy Reddy House Opposite Houses.,Harinakshi Panchal,Husbands,Pratyush Dhar,61/20,37,F
+126,DEM0000126,1,Guru Murthy Reddy House Opposite Houses.,Tanveer Puri,Husbands,Sudiksha Om,545,58,F
+127,DEM0000127,1,Guru Murthy Reddy House Opposite Houses.,Charles Dugal,Husbands,Chandran Bumb,H.No. 76,42,F
+128,DEM0000128,1,Guru Murthy Reddy House Opposite Houses.,Riya Sachdeva,Fathers,Tanveer Vala,H.No. 561,39,M
+129,DEM0000129,1,Guru Murthy Reddy House Opposite Houses.,Vidhi Vyas,Husbands,Chakradev Kannan,90,28,F
+130,DEM0000130,1,Guru Murthy Reddy House Opposite Houses.,Samarth Mitra,Husbands,Laksh Kumer,H.No. 51,53,F
+131,DEM0000131,1,Guru Murthy Reddy House Opposite Houses.,Widisha Sani,Fathers,Kai Rai,38/85,26,F
+132,DEM0000132,1,Guru Murthy Reddy House Opposite Houses.,Mekhala Basak,Fathers,Anirudh Sharaf,H.No. 596,31,F
+133,DEM0000133,1,Guru Murthy Reddy House Opposite Houses.,Omisha Mann,Fathers,Nidhi Bail,H.No. 29,46,M
+134,DEM0000134,1,Guru Murthy Reddy House Opposite Houses.,Janaki Chakrabarti,Husbands,Hitesh Kohli,96,40,F
+135,DEM0000135,1,Guru Murthy Reddy House Opposite Houses.,Meghana Mukherjee,Husbands,Timothy Nath,181,32,F
+136,DEM0000136,1,Guru Murthy Reddy House Opposite Houses.,Ikshita Panchal,Husbands,Warinder Chauhan,432,42,F
+137,DEM0000137,1,Guru Murthy Reddy House Opposite Houses.,Faqid Goel,Fathers,Ucchal Sen,99/552,31,M
+138,DEM0000138,1,Guru Murthy Reddy House Opposite Houses.,Ekansh Singh,Fathers,Chavvi Maharaj,05/81,27,M
+139,DEM0000139,1,Guru Murthy Reddy House Opposite Houses.,Triya Seth,Fathers,Dakshesh Pillay,H.No. 11,29,F
+140,DEM0000140,1,Guru Murthy Reddy House Opposite Houses.,Turvi Barman,Fathers,Raghav Nagy,78/20,43,M
+141,DEM0000141,1,Guru Murthy Reddy House Opposite Houses.,Harshil Oza,Husbands,Yamini Gera,H.No. 377,40,F
+142,DEM0000142,1,Guru Murthy Reddy House Opposite Houses.,Januja Pradhan,Husbands,Lila Rege,H.No. 90,33,F
+143,DEM0000143,1,Guru Murthy Reddy House Opposite Houses.,Dominic Narayan,Husbands,Libni Mander,H.No. 92,55,F
+144,DEM0000144,1,Guru Murthy Reddy House Opposite Houses.,Finn Dhaliwal,Husbands,Dayita Ramanathan,914,35,F
+145,DEM0000145,1,Guru Murthy Reddy House Opposite Houses.,Falguni Datta,Fathers,Pallavi Trivedi,H.No. 05,27,M
+146,DEM0000146,1,Guru Murthy Reddy House Opposite Houses.,Pranit Kala,Fathers,Vedika Handa,221,35,F
+147,DEM0000147,1,Guru Murthy Reddy House Opposite Houses.,Harrison Tripathi,Fathers,Gayathri Deep,62/22,28,F
+148,DEM0000148,1,Guru Murthy Reddy House Opposite Houses.,Raksha Bassi,Fathers,Janya Khanna,94,54,M
+149,DEM0000149,1,Guru Murthy Reddy House Opposite Houses.,Vivaan Walla,Husbands,Dayamai Singh,597,49,F
+150,DEM0000150,1,Guru Murthy Reddy House Opposite Houses.,Baghyawati Raja,Fathers,Neel Iyengar,24/07,37,F
+151,DEM0000151,1,Guru Murthy Reddy House Opposite Houses.,Harshil Varty,Fathers,Bhavani Chacko,478,77,F
+152,DEM0000152,1,Guru Murthy Reddy House Opposite Houses.,Rajeshri Chand,Husbands,Shravya Palla,H.No. 606,66,F
+153,DEM0000153,1,Guru Murthy Reddy House Opposite Houses.,Warinder Raju,Husbands,Kavya Kapur,H.No. 515,36,F
+154,DEM0000154,1,Guru Murthy Reddy House Opposite Houses.,Laksh Barad,Fathers,Urmi Dewan,77/901,32,F
+155,DEM0000155,1,Guru Murthy Reddy House Opposite Houses.,Aahana Kale,Fathers,Pallavi Choudhry,H.No. 34,50,M
+156,DEM0000156,1,Guru Murthy Reddy House Opposite Houses.,Champak Khare,Fathers,Tanvi Bhatnagar,H.No. 798,51,M
+157,DEM0000157,1,Guru Murthy Reddy House Opposite Houses.,Yutika Khurana,Husbands,Bishakha Sanghvi,H.No. 953,37,F
+158,DEM0000158,1,Guru Murthy Reddy House Opposite Houses.,Rachit Chada,Husbands,Ekansh Vora,88/80,38,F
+159,DEM0000159,1,Guru Murthy Reddy House Opposite Houses.,Upma Bassi,Mothers,Kashvi Kulkarni,05/153,47,M
+160,DEM0000160,1,Guru Murthy Reddy House Opposite Houses.,Gaurangi Deol,Husbands,Indira Nigam,27/722,46,F
+161,DEM0000161,1,Guru Murthy Reddy House Opposite Houses.,Tanvi Bansal,Fathers,Saksham Bassi,054,45,M
+162,DEM0000162,1,Guru Murthy Reddy House Opposite Houses.,Urvashi Kulkarni,Husbands,Rayaan Mangal,H.No. 05,41,F
+163,DEM0000163,1,Guru Murthy Reddy House Opposite Houses.,Jeet Pillai,Husbands,Mugdha Sarraf,52,73,F
+164,DEM0000164,1,Guru Murthy Reddy House Opposite Houses.,Widisha Pillai,Fathers,Fitan Samra,H.No. 692,45,M
+165,DEM0000165,1,Guru Murthy Reddy House Opposite Houses.,Ekani Chauhan,Fathers,Falak Merchant,H.No. 79,47,M
+166,DEM0000166,1,Guru Murthy Reddy House Opposite Houses.,Ojas Sawhney,Husbands,Sanya Basak,59/640,36,F
+167,DEM0000167,1,Guru Murthy Reddy House Opposite Houses.,Nidra Patla,Fathers,Azaan Dhar,70/21,45,M
+168,DEM0000168,1,Guru Murthy Reddy House Opposite Houses.,Jeevika Pathak,Fathers,Bachittar Dube,75/571,47,M
+169,DEM0000169,1,Guru Murthy Reddy House Opposite Houses.,Jeevika Rao,Husbands,Arya Krish,H.No. 027,44,F
+170,DEM0000170,1,Guru Murthy Reddy House Opposite Houses.,Jacob Lala,Husbands,Sanaya Kala,47/31,62,F
+171,DEM0000171,1,Guru Murthy Reddy House Opposite Houses.,Ethan Seth,Husbands,Sai Chahal,55/188,53,F
+172,DEM0000172,1,Guru Murthy Reddy House Opposite Houses.,Charita Dugar,Fathers,Janaki Trivedi,132,29,M
+173,DEM0000173,1,Guru Murthy Reddy House Opposite Houses.,Wakeeta Bal,Others,Jyoti Sibal,29/11,66,M
+174,DEM0000174,1,Guru Murthy Reddy House Opposite Houses.,Mitali Srinivas,Husbands,Nimrat Borah,517,56,F
+175,DEM0000175,1,Guru Murthy Reddy House Opposite Houses.,Zansi Padmanabhan,Fathers,Qabil Dayal,80,42,M
+176,DEM0000176,1,Guru Murthy Reddy House Opposite Houses.,Zarna Dua,Husbands,Nitesh Edwin,H.No. 35,37,F
+177,DEM0000177,1,Guru Murthy Reddy House Opposite Houses.,Farhan Krishna,Fathers,Anvi Dass,49/818,34,F
+178,DEM0000178,1,Guru Murthy Reddy House Opposite Houses.,Mitesh Garg,Fathers,Benjamin Balakrishnan,H.No. 094,32,M
+179,DEM0000179,1,Guru Murthy Reddy House Opposite Houses.,Omaja Balasubramanian,Fathers,Bimala Mittal,36,32,F
+180,DEM0000180,1,Guru Murthy Reddy House Opposite Houses.,Sudiksha Bora,Husbands,Nakul Sarraf,77,40,F
+181,DEM0000181,1,Guru Murthy Reddy House Opposite Houses.,Harini Dhawan,Husbands,Eiravati Pai,25,69,F
+182,DEM0000182,1,Guru Murthy Reddy House Opposite Houses.,Eiravati Khurana,Fathers,Jason Loke,32,54,M
+183,DEM0000183,1,Guru Murthy Reddy House Opposite Houses.,Chandresh Mannan,Husbands,Omya Kothari,595,41,F
+184,DEM0000184,1,Guru Murthy Reddy House Opposite Houses.,Nathaniel Tara,Fathers,Wishi Morar,01,44,M
+185,DEM0000185,1,Guru Murthy Reddy House Opposite Houses.,Yashasvi Shankar,Husbands,Tanveer Pandit,H.No. 047,42,F
+186,DEM0000186,1,Guru Murthy Reddy House Opposite Houses.,Bhavika Yadav,Husbands,Hritik Sankar,456,39,F
+187,DEM0000187,1,Guru Murthy Reddy House Opposite Houses.,Chakradev Rattan,Husbands,Robert Patil,41/68,48,F
+188,DEM0000188,1,Guru Murthy Reddy House Opposite Houses.,Ati Dani,Husbands,Gunbir Ramesh,H.No. 58,50,F
+189,DEM0000189,1,Guru Murthy Reddy House Opposite Houses.,Maanas Issac,Husbands,Xiti Baria,H.No. 025,47,F
+190,DEM0000190,1,Guru Murthy Reddy House Opposite Houses.,Zilmil Shan,Husbands,Yutika Dey,H.No. 95,68,F
+191,DEM0000191,1,Guru Murthy Reddy House Opposite Houses.,Maya Mistry,Fathers,Yashica Upadhyay,79/47,52,M
+192,DEM0000192,1,Guru Murthy Reddy House Opposite Houses.,Jyoti Narula,Husbands,Omaja Morar,09/749,68,F
+193,DEM0000193,1,Guru Murthy Reddy House Opposite Houses.,Charan Srinivasan,Husbands,Lajita Divan,30/913,36,F
+194,DEM0000194,1,Guru Murthy Reddy House Opposite Houses.,Ridhi Murthy,Fathers,Max Sachar,36/897,33,M
+195,DEM0000195,1,Guru Murthy Reddy House Opposite Houses.,Lakshit Venkataraman,Fathers,Ekta Sridhar,65/27,47,M
+196,DEM0000196,1,Guru Murthy Reddy House Opposite Houses.,Irya Lalla,Husbands,Rehaan Koshy,H.No. 84,39,F
+197,DEM0000197,1,Guru Murthy Reddy House Opposite Houses.,Chameli Mani,Husbands,Vrinda Nadig,58,30,F
+198,DEM0000198,1,Guru Murthy Reddy House Opposite Houses.,Bhavna Dara,Fathers,Megha Pai,404,28,F
+199,DEM0000199,1,Guru Murthy Reddy House Opposite Houses.,Hiral Sathe,Fathers,Varenya Kala,848,31,M
+200,DEM0000200,1,Guru Murthy Reddy House Opposite Houses.,Laksh Chopra,Husbands,Xavier Bedi,83/301,39,F
+201,DEM0000201,1,Guru Murthy Reddy House Opposite Houses.,Ganga Sodhi,Fathers,Laksh Ahluwalia,26/77,40,M
+202,DEM0000202,1,Guru Murthy Reddy House Opposite Houses.,Bhavna Nagi,Husbands,Daniel Chakraborty,93/802,31,F
+203,DEM0000203,1,Guru Murthy Reddy House Opposite Houses.,Patrick Bansal,Husbands,Warhi Grewal,40/049,32,F
+204,DEM0000204,1,Guru Murthy Reddy House Opposite Houses.,Gautami Mane,Husbands,Wakeeta Desai,74/31,43,F
+205,DEM0000205,1,Guru Murthy Reddy House Opposite Houses.,Nicholas Shanker,Fathers,Quincy Atwal,54/932,23,M
+206,DEM0000206,1,Guru Murthy Reddy House Opposite Houses.,Prisha Varma,Fathers,Gabriel Rattan,12/275,54,M
+207,DEM0000207,1,Guru Murthy Reddy House Opposite Houses.,Abeer Lal,Fathers,Warinder Sekhon,H.No. 54,28,M
+208,DEM0000208,1,Guru Murthy Reddy House Opposite Houses.,Advika Parsa,Fathers,David Dani,42,31,M
+209,DEM0000209,1,Guru Murthy Reddy House Opposite Houses.,Yadavi Mukhopadhyay,Others,Chakrika Pillai,33/27,80,M
+210,DEM0000210,1,Guru Murthy Reddy House Opposite Houses.,Suhani Prakash,Husbands,Urishilla Yogi,33/918,68,F
+211,DEM0000211,1,Guru Murthy Reddy House Opposite Houses.,Janaki Brahmbhatt,Fathers,David Tiwari,982,50,M
+212,DEM0000212,1,Guru Murthy Reddy House Opposite Houses.,Falak Venkatesh,Husbands,Jackson Jha,97/187,37,F
+213,DEM0000213,1,Guru Murthy Reddy House Opposite Houses.,Sudiksha Deo,Mothers,Tanmayi Bhardwaj,74/06,34,M
+214,DEM0000214,1,Guru Murthy Reddy House Opposite Houses.,Aarush Kamdar,Fathers,Chakradev Sampath,H.No. 18,46,M
+215,DEM0000215,1,Guru Murthy Reddy House Opposite Houses.,Ekapad Sodhi,Fathers,Bhavini Rege,265,50,M
+216,DEM0000216,1,Guru Murthy Reddy House Opposite Houses.,Saumya Purohit,Fathers,Faris Zacharia,512,42,M
+217,DEM0000217,1,Guru Murthy Reddy House Opposite Houses.,Joshua Kapoor,Fathers,Arin Misra,86,56,M
+218,DEM0000218,1,Guru Murthy Reddy House Opposite Houses.,Victor Kota,Husbands,Hiral Dubey,H.No. 31,41,F
+219,DEM0000219,1,Guru Murthy Reddy House Opposite Houses.,Oni Babu,Fathers,Samuel Bhavsar,H.No. 907,27,M
+220,DEM0000220,1,Guru Murthy Reddy House Opposite Houses.,Yash Basu,Fathers,Reva Kaur,30/28,53,M
+221,DEM0000221,1,Guru Murthy Reddy House Opposite Houses.,Vivaan Nagar,Husbands,Warjas Mittal,836,35,F
+222,DEM0000222,1,Guru Murthy Reddy House Opposite Houses.,Anvi Bhat,Husbands,Prisha Tandon,H.No. 568,67,F
+223,DEM0000223,1,Guru Murthy Reddy House Opposite Houses.,Omaja Rege,Fathers,Charita Puri,873,47,M
+224,DEM0000224,1,Guru Murthy Reddy House Opposite Houses.,Charita Dhawan,Fathers,Dalbir Sachar,88,24,M
+225,DEM0000225,1,Guru Murthy Reddy House Opposite Houses.,Lipika Kibe,Fathers,Samar Narayanan,17/518,35,M
+226,DEM0000226,1,Guru Murthy Reddy House Opposite Houses.,Charan Loyal,Husbands,Balveer Bora,983,42,F
+227,DEM0000227,1,Guru Murthy Reddy House Opposite Houses.,Sathvik Natarajan,Fathers,Alexander Kakar,173,44,M
+228,DEM0000228,1,Guru Murthy Reddy House Opposite Houses.,Mekhala Khatri,Husbands,Barkha Rai,85,38,F
+229,DEM0000229,1,Guru Murthy Reddy House Opposite Houses.,Advika Parsa,Fathers,Unnati Chaudhari,75/355,48,F
+230,DEM0000230,1,Guru Murthy Reddy House Opposite Houses.,Chakradev Kant,Fathers,Amol Lal,99/64,74,M
+231,DEM0000231,1,Guru Murthy Reddy House Opposite Houses.,Rohan Narayan,Husbands,Ladli Korpal,85,67,F
+232,DEM0000232,1,Guru Murthy Reddy House Opposite Houses.,Vrinda Swaminathan,Fathers,Om Pandey,287,40,M
+233,DEM0000233,1,Guru Murthy Reddy House Opposite Houses.,Daniel Viswanathan,Fathers,Falan Bava,H.No. 623,55,M
+234,DEM0000234,1,Guru Murthy Reddy House Opposite Houses.,Matthew Andra,Husbands,Yashasvi Shah,H.No. 09,46,F
+235,DEM0000235,1,Guru Murthy Reddy House Opposite Houses.,Vinaya Babu,Others,Nisha Arora,H.No. 848,29,F
+236,DEM0000236,1,Guru Murthy Reddy House Opposite Houses.,Anay Thakkar,Husbands,Praneel Chhabra,H.No. 823,64,F
+237,DEM0000237,1,Guru Murthy Reddy House Opposite Houses.,Zayyan Pandya,Fathers,Mekhala Brar,H.No. 67,27,M
+238,DEM0000238,1,Guru Murthy Reddy House Opposite Houses.,Upkaar Mital,Fathers,Azad Chander,66,30,M
+239,DEM0000239,1,Guru Murthy Reddy House Opposite Houses.,Daksh Andra,Husbands,Fitan Tata,59,48,F
+240,DEM0000240,1,Guru Murthy Reddy House Opposite Houses.,Brijesh Karpe,Husbands,Vaishnavi Madan,H.No. 148,43,F
+241,DEM0000241,1,Guru Murthy Reddy House Opposite Houses.,Praneel Murty,Husbands,Sarthak Dhawan,61/429,45,F
+242,DEM0000242,1,Guru Murthy Reddy House Opposite Houses.,Lopa Zachariah,Husbands,Leena Dey,18/501,72,F
+243,DEM0000243,1,Guru Murthy Reddy House Opposite Houses.,Vincent Borra,Fathers,Mekhala Narain,H.No. 477,47,M
+244,DEM0000244,1,Guru Murthy Reddy House Opposite Houses.,Ishani Prashad,Others,Quincy Rai,H.No. 943,49,M
+245,DEM0000245,1,Guru Murthy Reddy House Opposite Houses.,Fitan Loyal,Husbands,Lajita Dube,65/511,64,F
+246,DEM0000246,2,Bus Stand And Behind Of Kodanda Rama Temple Houses.,Darika Saxena,Fathers,Anamika Chaudry,126,31,M
+247,DEM0000247,2,Bus Stand And Behind Of Kodanda Rama Temple Houses.,Yauvani Reddy,Fathers,Atharv Chakraborty,H.No. 81,34,M
+248,DEM0000248,2,Bus Stand And Behind Of Kodanda Rama Temple Houses.,Lekha Arora,Fathers,Odika Rama,H.No. 839,28,M
+249,DEM0000249,2,Bus Stand And Behind Of Kodanda Rama Temple Houses.,Lajita Gara,Husbands,Amruta Mitra,H.No. 72,34,F
+250,DEM0000250,2,Bus Stand And Behind Of Kodanda Rama Temple Houses.,Oliver Saran,Fathers,Oviya Mistry,15,27,M
+251,DEM0000251,2,Bus Stand And Behind Of Kodanda Rama Temple Houses.,Yatin Tandon,Mothers,Tanvi Chhabra,406,24,M
+252,DEM0000252,2,Bus Stand And Behind Of Kodanda Rama Temple Houses.,Lajita Narayan,Fathers,Gaurika Sani,92/459,26,M
+253,DEM0000253,2,Bus Stand And Behind Of Kodanda Rama Temple Houses.,Varenya Murthy,Husbands,Mitali Nagar,H.No. 79,37,F
+254,DEM0000254,2,Bus Stand And Behind Of Kodanda Rama Temple Houses.,Eshana Puri,Fathers,Maya Patla,H.No. 939,48,M
+255,DEM0000255,2,Bus Stand And Behind Of Kodanda Rama Temple Houses.,Avi Shenoy,Husbands,Raksha Manne,16/724,79,F
+256,DEM0000256,2,Bus Stand And Behind Of Kodanda Rama Temple Houses.,Zayyan Dube,Fathers,Krishna Borah,97,83,M
+257,DEM0000257,2,Bus Stand And Behind Of Kodanda Rama Temple Houses.,Yashawini Sahota,Mothers,Jagvi Yadav,11/35,25,M
+258,DEM0000258,2,Bus Stand And Behind Of Kodanda Rama Temple Houses.,Chaitanya Ratta,Mothers,Qushi Cherian,H.No. 143,51,M
+259,DEM0000259,2,Bus Stand And Behind Of Kodanda Rama Temple Houses.,Sanaya Prasad,Fathers,Ubika Tella,507,31,F
+260,DEM0000260,2,Bus Stand And Behind Of Kodanda Rama Temple Houses.,Chakrika Sagar,Fathers,Jack Dhar,H.No. 45,57,M
+261,DEM0000261,2,Bus Stand And Behind Of Kodanda Rama Temple Houses.,Samuel Verma,Fathers,Ijaya Soni,H.No. 775,33,F
+262,DEM0000262,2,Bus Stand And Behind Of Kodanda Rama Temple Houses.,Charita Basu,Mothers,Arin Oza,12/382,49,F
+263,DEM0000263,2,Bus Stand And Behind Of Kodanda Rama Temple Houses.,Ganga Sandhu,Fathers,Vincent Ravel,22/660,22,F
+264,DEM0000264,2,Bus Stand And Behind Of Kodanda Rama Temple Houses.,Shivani Sanghvi,Mothers,Aayush Kala,419,32,M
+265,DEM0000265,2,Bus Stand And Behind Of Kodanda Rama Temple Houses.,Rachit Pau,Fathers,Ronith Shankar,H.No. 478,39,M
+266,DEM0000266,2,Bus Stand And Behind Of Kodanda Rama Temple Houses.,Lipika Ramanathan,Fathers,Ijaya Pandey,92,24,M
+267,DEM0000267,2,Bus Stand And Behind Of Kodanda Rama Temple Houses.,Frado Desai,Husbands,Jacob Khare,H.No. 12,37,F
+268,DEM0000268,2,Bus Stand And Behind Of Kodanda Rama Temple Houses.,Lohit Vaidya,Husbands,Omya Devi,66/27,47,F
+269,DEM0000269,2,Bus Stand And Behind Of Kodanda Rama Temple Houses.,Ojas Suri,Fathers,Logan Grover,H.No. 79,38,M
+270,DEM0000270,2,Bus Stand And Behind Of Kodanda Rama Temple Houses.,Jagrati Andra,Others,Laban Hayer,88,25,F
+271,DEM0000271,2,Bus Stand And Behind Of Kodanda Rama Temple Houses.,Nilima Swamy,Husbands,Sachi Suresh,190,39,F
+272,DEM0000272,2,Bus Stand And Behind Of Kodanda Rama Temple Houses.,Brinda Bali,Husbands,Umang Yogi,H.No. 27,44,F
+273,DEM0000273,2,Bus Stand And Behind Of Kodanda Rama Temple Houses.,Yasti Chowdhury,Fathers,Amrita Peri,07/83,28,M
+274,DEM0000274,2,Bus Stand And Behind Of Kodanda Rama Temple Houses.,Harsh Kota,Fathers,Bachittar Sengupta,H.No. 51,26,F
+275,DEM0000275,2,Bus Stand And Behind Of Kodanda Rama Temple Houses.,Jacob Khalsa,Fathers,Indali Sangha,923,50,M
+276,DEM0000276,2,Bus Stand And Behind Of Kodanda Rama Temple Houses.,Daniel Panchal,Others,Om Naik,44/948,55,M
+277,DEM0000277,2,Bus Stand And Behind Of Kodanda Rama Temple Houses.,Krishna Sabharwal,Fathers,Aradhana Date,23/253,36,M
+278,DEM0000278,2,Bus Stand And Behind Of Kodanda Rama Temple Houses.,Vrishti Dhar,Fathers,Oeshi Prashad,11,31,M
+279,DEM0000279,2,Bus Stand And Behind Of Kodanda Rama Temple Houses.,Yutika Mall,Fathers,Suhani Sura,H.No. 90,20,M
+280,DEM0000280,2,Bus Stand And Behind Of Kodanda Rama Temple Houses.,Tara Parmar,Husbands,Mitali Kamdar,37,35,F
+281,DEM0000281,2,Bus Stand And Behind Of Kodanda Rama Temple Houses.,Ekantika Mander,Fathers,Kalpit Sundaram,H.No. 00,43,M
+282,DEM0000282,2,Bus Stand And Behind Of Kodanda Rama Temple Houses.,Tripti Babu,Fathers,Nakul Sastry,06,73,M
+283,DEM0000283,2,Bus Stand And Behind Of Kodanda Rama Temple Houses.,Kevin Mittal,Fathers,Anusha Chander,54/152,22,M
+284,DEM0000284,2,Bus Stand And Behind Of Kodanda Rama Temple Houses.,Meghana Mody,Fathers,Pushti Chand,10/371,35,M
+285,DEM0000285,2,Bus Stand And Behind Of Kodanda Rama Temple Houses.,Upkaar Venkataraman,Fathers,Aditya Anand,51/627,45,M
+286,DEM0000286,2,Bus Stand And Behind Of Kodanda Rama Temple Houses.,Veer Rajagopal,Others,Harsh Chauhan,H.No. 54,38,M
+287,DEM0000287,3,Pragathi Layout.,Lavanya Deol,Mothers,Ekapad Wali,09/27,26,M
+288,DEM0000288,3,Pragathi Layout.,Tanay Doshi,Fathers,Saanvi Kalla,H.No. 121,26,M
+289,DEM0000289,3,Pragathi Layout.,Indali Sanghvi,Fathers,Logan Kota,H.No. 13,63,M
+290,DEM0000290,3,Pragathi Layout.,Avi Mitra,Fathers,Zarna Upadhyay,640,53,M
+291,DEM0000291,3,Pragathi Layout.,Warda Raju,Fathers,Wridesh Tata,91/805,53,M
+292,DEM0000292,3,Pragathi Layout.,Kevin Ram,Husbands,Jasmit Gera,10,52,F
+293,DEM0000293,3,Pragathi Layout.,Akshay Lala,Husbands,Balveer Bhasin,84,44,F
+294,DEM0000294,3,Pragathi Layout.,Pallavi Ratti,Fathers,Michael Mall,H.No. 418,27,F
+295,DEM0000295,3,Pragathi Layout.,Nachiket Yadav,Fathers,Mahika Bhatti,H.No. 63,24,M
+296,DEM0000296,3,Pragathi Layout.,Yash Chadha,Fathers,Jack Setty,90/42,47,M
+297,DEM0000297,3,Pragathi Layout.,Advik Devan,Fathers,Nihal Taneja,H.No. 88,24,F
+298,DEM0000298,3,Pragathi Layout.,Ojas Prabhu,Fathers,Amruta Dalal,H.No. 564,36,M
+299,DEM0000299,3,Pragathi Layout.,Adya Bose,Husbands,Tamanna Vaidya,H.No. 07,40,F
+300,DEM0000300,3,Pragathi Layout.,Jhalak Dugar,Fathers,Harshil D’Alia,800,25,M
+301,DEM0000301,3,Pragathi Layout.,Yash Batra,Fathers,Januja Rajagopal,208,24,M
+302,DEM0000302,3,Pragathi Layout.,Udarsh Nagy,Fathers,Omaja Nagarajan,H.No. 19,32,M
+303,DEM0000303,3,Pragathi Layout.,Jagdish Thakkar,Fathers,Praneel Kapoor,06/17,69,M
+304,DEM0000304,3,Pragathi Layout.,Deepa Narang,Fathers,Tanmayi Anand,H.No. 34,38,M
+305,DEM0000305,3,Pragathi Layout.,Xavier Shetty,Fathers,Wakeeta Hayre,83/206,34,F
+306,DEM0000306,3,Pragathi Layout.,Viraj Pal,Husbands,Gautami Agarwal,64/138,34,F
+307,DEM0000307,3,Pragathi Layout.,Oni Swamy,Fathers,Lucky Mammen,H.No. 038,36,M
+308,DEM0000308,3,Pragathi Layout.,Kashish Shanker,Fathers,Girish Tiwari,619,28,M
+309,DEM0000309,3,Pragathi Layout.,Radhika De,Fathers,Bishakha Lal,H.No. 65,56,M
+310,DEM0000310,3,Pragathi Layout.,Sneha Magar,Fathers,Falan Jain,912,30,F
+311,DEM0000311,3,Pragathi Layout.,Nitesh Sengupta,Fathers,Dipta Ray,H.No. 853,26,M
+312,DEM0000312,3,Pragathi Layout.,Darika Sheth,Others,Jagdish Chana,490,45,M
+313,DEM0000313,3,Pragathi Layout.,Falak Divan,Husbands,Yuvraj Parekh,80,33,F
+314,DEM0000314,3,Pragathi Layout.,Abha Ghosh,Fathers,Nidhi Sethi,83/17,67,M
+315,DEM0000315,3,Pragathi Layout.,Logan Dara,Fathers,David Kapadia,365,25,F
+316,DEM0000316,3,Pragathi Layout.,Aashi Borde,Fathers,Dhruv Hora,72/151,33,M
+317,DEM0000317,3,Pragathi Layout.,Triya Bedi,Fathers,Rachita Rana,06,30,M
+318,DEM0000318,3,Pragathi Layout.,Orinder Pandya,Fathers,Rachit Maharaj,H.No. 72,48,M
+319,DEM0000319,3,Pragathi Layout.,Yatan Merchant,Fathers,Nisha Srinivas,H.No. 146,29,M
+320,DEM0000320,3,Pragathi Layout.,Oni Iyengar,Fathers,Anirudh Raja,57/875,24,M
+321,DEM0000321,3,Pragathi Layout.,Lipika Madan,Fathers,Atharv Nagar,30/40,29,M
+322,DEM0000322,3,Pragathi Layout.,Ishita Kaul,Fathers,Harish Kota,34/803,60,M
+323,DEM0000323,3,Pragathi Layout.,Isha Ghose,Fathers,Warjas Nadkarni,59/059,22,F
+324,DEM0000324,3,Pragathi Layout.,Raghav Tailor,Fathers,Parth Swaminathan,H.No. 103,24,M
+325,DEM0000325,3,Pragathi Layout.,Anmol Vyas,Fathers,Aadi Narula,32/52,30,M
+326,DEM0000326,3,Pragathi Layout.,Daniel Bains,Husbands,Lucky Choudhry,51/56,37,F
+327,DEM0000327,3,Pragathi Layout.,Gayathri Mittal,Fathers,Laban Dugar,67/528,39,M
+328,DEM0000328,3,Pragathi Layout.,Udant Gill,Fathers,Damyanti Menon,209,28,M
+329,DEM0000329,3,Pragathi Layout.,Bachittar Gopal,Husbands,Timothy Chawla,25,39,F
+330,DEM0000330,3,Pragathi Layout.,Wazir Palan,Fathers,Oliver Chakrabarti,57/043,30,F
+331,DEM0000331,3,Pragathi Layout.,Ekansh Palla,Fathers,Hritik Agarwal,H.No. 676,30,F
+332,DEM0000332,3,Pragathi Layout.,Odika Tailor,Fathers,Indali Prashad,H.No. 793,28,F
+333,DEM0000333,3,Pragathi Layout.,Siya Borah,Fathers,Chaitaly Bahri,H.No. 41,22,M
+334,DEM0000334,3,Pragathi Layout.,Hema Garde,Fathers,Naveen Borde,15/99,37,M
+335,DEM0000335,3,Pragathi Layout.,Azaan Sankar,Fathers,Radha Dugar,H.No. 153,74,M
+336,DEM0000336,3,Pragathi Layout.,Nimrat Zachariah,Husbands,Baghyawati Mishra,106,64,F
+337,DEM0000337,3,Pragathi Layout.,Mitesh Bhagat,Others,Aarush Sane,H.No. 497,42,M
+338,DEM0000338,3,Pragathi Layout.,Gunbir Bal,Fathers,Onkar Manne,H.No. 714,50,M
+339,DEM0000339,3,Pragathi Layout.,Urishilla Suresh,Fathers,Gavin Ram,565,23,M
+340,DEM0000340,3,Pragathi Layout.,Sanaya Basu,Others,Ria Shroff,H.No. 34,40,M
+341,DEM0000341,3,Pragathi Layout.,Matthew Chatterjee,Others,Hemangini Sachdev,38/06,40,M
+342,DEM0000342,3,Pragathi Layout.,Vaishnavi Keer,Husbands,Chandani Brar,08,35,F
+343,DEM0000343,3,Pragathi Layout.,Jai Sen,Fathers,Oliver Kakar,206,45,M
+344,DEM0000344,3,Pragathi Layout.,Radhika Jaggi,Husbands,Aarna Nagarajan,11/686,47,F
+345,DEM0000345,3,Pragathi Layout.,Anya Venkatesh,Fathers,Advik Virk,16,25,M
+346,DEM0000346,3,Pragathi Layout.,Manbir Chaudhry,Fathers,Harrison Mangal,56/46,76,M
+347,DEM0000347,3,Pragathi Layout.,Urvashi Barad,Fathers,Anya Rau,996,27,M
+348,DEM0000348,3,Pragathi Layout.,Meghana Narula,Mothers,Chandran Soman,H.No. 50,43,M
+349,DEM0000349,3,Pragathi Layout.,Chavvi Mukhopadhyay,Fathers,Vyanjana Chaudhari,247,27,M
+350,DEM0000350,3,Pragathi Layout.,Amruta Saha,Fathers,Raghav Sathe,678,37,M
+351,DEM0000351,3,Pragathi Layout.,Daksh Varma,Fathers,Dominic Mukhopadhyay,86/289,42,M
+352,DEM0000352,3,Pragathi Layout.,Oscar Hans,Husbands,Dalbir Krish,H.No. 705,34,F
+353,DEM0000353,3,Pragathi Layout.,Anusha Pillay,Husbands,Yashasvi Ranganathan,10/357,28,F
+354,DEM0000354,3,Pragathi Layout.,Peter Som,Fathers,Hemangini Gade,H.No. 14,29,F
+355,DEM0000355,3,Pragathi Layout.,Libni Bawa,Fathers,Tanish Kant,33/468,23,M
+356,DEM0000356,3,Pragathi Layout.,Aditya Som,Fathers,Oscar Anand,494,30,M
+357,DEM0000357,3,Pragathi Layout.,Pallavi Puri,Fathers,Tripti Krishnan,748,27,M
+358,DEM0000358,3,Pragathi Layout.,Harsh Amble,Others,Barkha Misra,17/154,48,M
+359,DEM0000359,3,Pragathi Layout.,Aradhana Lal,Fathers,Raghav Doctor,30/96,40,M
+360,DEM0000360,3,Pragathi Layout.,Logan Bal,Husbands,Chakrika Lad,66,39,F
+361,DEM0000361,3,Pragathi Layout.,Ranveer Oza,Husbands,Vamakshi Parmer,42/82,31,F
+362,DEM0000362,3,Pragathi Layout.,Gunbir Sinha,Fathers,Aarna Goswami,51/353,27,F
+363,DEM0000363,3,Pragathi Layout.,Osha Narula,Husbands,Abha Menon,17,34,F
+364,DEM0000364,3,Pragathi Layout.,Ekavir Sodhi,Husbands,Xiti Dar,68/460,49,F
+365,DEM0000365,3,Pragathi Layout.,Laksh Iyer,Fathers,Nimrat Shankar,521,29,M
+366,DEM0000366,3,Pragathi Layout.,Gaurangi Goel,Fathers,Dalbir Agrawal,43,43,M
+367,DEM0000367,3,Pragathi Layout.,Nathan Suri,Mothers,Kai Saraf,66/676,42,M
+368,DEM0000368,3,Pragathi Layout.,Baljiwan Walla,Husbands,Kashvi Atwal,H.No. 83,42,F
+369,DEM0000369,3,Pragathi Layout.,Aayush Kothari,Husbands,Hemangini Muni,168,36,F
+370,DEM0000370,3,Pragathi Layout.,Oliver Bhattacharyya,Fathers,Chanchal Mannan,89,37,M
+371,DEM0000371,3,Pragathi Layout.,Radha Desai,Fathers,Vrishti Parmer,260,51,M
+372,DEM0000372,3,Pragathi Layout.,Udarsh Deep,Fathers,Anthony Thaman,150,38,M
+373,DEM0000373,3,Pragathi Layout.,Aadhya Warrior,Husbands,Chanakya Chokshi,00/167,37,F
+374,DEM0000374,3,Pragathi Layout.,Jatin Krishnan,Fathers,Michael Jha,04/618,62,M
+375,DEM0000375,3,Pragathi Layout.,Laksh Sahota,Husbands,Yasti Dalal,H.No. 11,52,F
+376,DEM0000376,3,Pragathi Layout.,Rushil Iyengar,Fathers,Saksham Parmar,64/208,46,M
+377,DEM0000377,3,Pragathi Layout.,Sarthak Srivastava,Husbands,Wahab Agate,H.No. 119,45,F
+378,DEM0000378,3,Pragathi Layout.,Manthan Chana,Husbands,Harrison Kunda,37/447,35,F
+379,DEM0000379,3,Pragathi Layout.,Harish Ghosh,Others,Bina Parsa,56/110,44,M
+380,DEM0000380,3,Pragathi Layout.,Lakshit Garde,Mothers,Ishita Sarma,41/55,37,F
+381,DEM0000381,3,Pragathi Layout.,Ishaan Rattan,Husbands,Tanmayi Magar,76,35,F
+382,DEM0000382,3,Pragathi Layout.,Isaiah Deo,Husbands,Nathaniel Chawla,97,40,F
+383,DEM0000383,3,Pragathi Layout.,Pratyush Raghavan,Fathers,Ayush De,71,28,M
+384,DEM0000384,3,Pragathi Layout.,Ridhi Batra,Husbands,Advika Murthy,H.No. 899,36,F
+385,DEM0000385,3,Pragathi Layout.,Hamsini Venkataraman,Fathers,Rachita Kothari,56,71,M
+386,DEM0000386,3,Pragathi Layout.,Chatura Apte,Fathers,Yashasvi Singh,21,25,F
+387,DEM0000387,3,Pragathi Layout.,Ekani Khosla,Fathers,Arunima Bedi,38/66,44,M
+388,DEM0000388,3,Pragathi Layout.,Farhan Sharaf,Husbands,Sara Chakrabarti,75,40,F
+389,DEM0000389,3,Pragathi Layout.,Widisha Badami,Husbands,Netra Sachar,H.No. 880,36,F
+390,DEM0000390,3,Pragathi Layout.,Daksha Trivedi,Husbands,Tanmayi Om,H.No. 03,35,F
+391,DEM0000391,3,Pragathi Layout.,Garima Solanki,Fathers,Sneha Comar,H.No. 305,33,F
+392,DEM0000392,3,Pragathi Layout.,Bishakha Vig,Fathers,Hitesh Bath,726,38,M
+393,DEM0000393,3,Pragathi Layout.,Aachal Hayre,Husbands,Jai Ramaswamy,735,31,F
+394,DEM0000394,3,Pragathi Layout.,Oeshi Batra,Fathers,Shravya Shankar,98/270,34,M
+395,DEM0000395,3,Pragathi Layout.,Rachita Subramanian,Fathers,Oscar Dave,H.No. 699,44,M
+396,DEM0000396,3,Pragathi Layout.,Yamini Rajagopalan,Fathers,Yuvraj Mahal,54,34,F
+397,DEM0000397,3,Pragathi Layout.,Kiaan Devi,Husbands,Yauvani Mistry,85/833,38,F
+398,DEM0000398,3,Pragathi Layout.,Bina Pai,Fathers,Pranav Thakur,51/58,42,M
+399,DEM0000399,3,Pragathi Layout.,Omisha Walla,Fathers,Pahal Arya,10/62,40,M
+400,DEM0000400,3,Pragathi Layout.,Daksh Iyengar,Fathers,Naveen Mangat,42/043,36,F
+401,DEM0000401,3,Pragathi Layout.,Jagrati Sethi,Others,Udarsh Ramachandran,840,34,M
+402,DEM0000402,3,Pragathi Layout.,Lila Saha,Others,Chatura Arya,43/973,32,M
+403,DEM0000403,3,Pragathi Layout.,Ronith Hari,Fathers,Saumya Goel,12/281,30,M
+404,DEM0000404,3,Pragathi Layout.,Banjeet Sangha,Fathers,Aishani De,940,25,M
+405,DEM0000405,3,Pragathi Layout.,Unnati Dubey,Fathers,Mitesh Naidu,09/47,38,F
+406,DEM0000406,3,Pragathi Layout.,Elijah Nadkarni,Others,Qarin Verma,H.No. 826,58,M
+407,DEM0000407,3,Pragathi Layout.,George Palla,Husbands,Tanay Narula,H.No. 54,54,F
+408,DEM0000408,3,Pragathi Layout.,Vaishnavi Andra,Fathers,Hiral Sehgal,993,22,F
+409,DEM0000409,3,Pragathi Layout.,Ekani Raj,Husbands,Libni Kunda,40/85,42,F
+410,DEM0000410,3,Pragathi Layout.,Vidhi Bassi,Fathers,Reyansh Nagi,11/28,29,F
+411,DEM0000411,3,Pragathi Layout.,Dominic Kade,Mothers,Panini Chawla,861,27,M
+412,DEM0000412,3,Pragathi Layout.,Arjun Sharaf,Fathers,Baljiwan Chahal,H.No. 024,29,M
+413,DEM0000413,3,Pragathi Layout.,Vedant Kuruvilla,Fathers,Lipika Seshadri,66/506,62,M
+414,DEM0000414,3,Pragathi Layout.,Abeer Bhatnagar,Fathers,Elijah Parmar,14/49,30,M
+415,DEM0000415,3,Pragathi Layout.,Baghyawati Sarma,Fathers,Megha Balasubramanian,28,46,F
+416,DEM0000416,3,Pragathi Layout.,Laban Raman,Fathers,Maanas Misra,50/882,55,M
+417,DEM0000417,3,Pragathi Layout.,Benjamin Ahluwalia,Husbands,Frederick Mody,536,51,F
+418,DEM0000418,3,Pragathi Layout.,Naveen Gour,Husbands,Zayyan Hari,H.No. 290,49,F
+419,DEM0000419,3,Pragathi Layout.,Elijah Mannan,Fathers,Zashil Chaudhari,975,32,M
+420,DEM0000420,3,Pragathi Layout.,Kabir Keer,Husbands,Bhavani Boase,577,43,F
+421,DEM0000421,3,Pragathi Layout.,Damini Dua,Fathers,Diya Sangha,053,44,M
+422,DEM0000422,3,Pragathi Layout.,Rajata Malhotra,Husbands,Krish Narula,77,35,F
+423,DEM0000423,3,Pragathi Layout.,Dalaja Sur,Fathers,Parth Bumb,H.No. 28,38,M
+424,DEM0000424,3,Pragathi Layout.,Adya Bose,Fathers,Anirudh Tripathi,09/969,27,M
+425,DEM0000425,3,Pragathi Layout.,Balhaar Lad,Fathers,Manthan Pau,39,21,M
+426,DEM0000426,3,Pragathi Layout.,Krish Shetty,Fathers,Mekhala Patla,03/92,38,F
+427,DEM0000427,3,Pragathi Layout.,Sanaya Dutta,Fathers,Madhav Sule,H.No. 03,24,M
+428,DEM0000428,3,Pragathi Layout.,Vincent Bhatnagar,Husbands,Kala Kaur,H.No. 385,37,F
+429,DEM0000429,3,Pragathi Layout.,Upasna Sha,Others,Balveer Naik,H.No. 844,33,M
+430,DEM0000430,4,Prakash Reddy Layout-,Krisha Radhakrishnan,Husbands,Faras Varughese,H.No. 63,52,F
+431,DEM0000431,4,Prakash Reddy Layout-,Ira Pai,Fathers,Vasatika Ahuja,27/23,36,F
+432,DEM0000432,4,Prakash Reddy Layout-,Yoshita Mand,Husbands,Mason Grover,591,37,F
+433,DEM0000433,4,Prakash Reddy Layout-,Oeshi Narayanan,Husbands,Vasatika Srinivas,39,37,F
+434,DEM0000434,4,Prakash Reddy Layout-,Nirja Bains,Fathers,Caleb Datta,92/28,49,M
+435,DEM0000435,4,Prakash Reddy Layout-,Manan Bhalla,Fathers,Aarna Gole,69/90,70,M
+436,DEM0000436,4,Prakash Reddy Layout-,Frederick Kalita,Fathers,Urishilla Subramaniam,369,33,F
+437,DEM0000437,4,Prakash Reddy Layout-,Qabil Vaidya,Fathers,Oliver Oommen,99,20,M
+438,DEM0000438,4,Prakash Reddy Layout-,Victor Radhakrishnan,Husbands,Kevin Chopra,H.No. 388,44,F
+439,DEM0000439,4,Prakash Reddy Layout-,Mason Char,Others,Vamakshi Barad,81/17,41,M
+440,DEM0000440,4,Prakash Reddy Layout-,Aarav Sankar,Fathers,Kamala Bassi,86/376,37,M
+441,DEM0000441,4,Prakash Reddy Layout-,Guneet Sandal,Husbands,Aachal Sood,149,37,F
+442,DEM0000442,4,Prakash Reddy Layout-,Aarini Gulati,Husbands,Abhimanyu Virk,H.No. 806,54,F
+443,DEM0000443,4,Prakash Reddy Layout-,Diya Rege,Fathers,Hredhaan Dubey,94,60,M
+444,DEM0000444,4,Prakash Reddy Layout-,Pallavi Pau,Others,Mekhala Jani,88,46,M
+445,DEM0000445,4,Prakash Reddy Layout-,Praneel Prabhakar,Fathers,Zehaan Mohanty,56/21,36,M
+446,DEM0000446,4,Prakash Reddy Layout-,Sanya Edwin,Fathers,Tanish Trivedi,58,52,M
+447,DEM0000447,4,Prakash Reddy Layout-,Naveen Ramachandran,Fathers,Gavin Dhillon,96,53,M
+448,DEM0000448,4,Prakash Reddy Layout-,Devansh Lall,Fathers,Kamala Buch,06/69,34,M
+449,DEM0000449,4,Prakash Reddy Layout-,Dakshesh Gill,Husbands,Reva Anne,843,31,F
+450,DEM0000450,4,Prakash Reddy Layout-,Yashvi Varty,Fathers,Omkaar Banik,H.No. 30,36,M
+451,DEM0000451,4,Prakash Reddy Layout-,Gabriel Majumdar,Husbands,Ira Rana,93,53,F
+452,DEM0000452,4,Prakash Reddy Layout-,Ekapad Chana,Others,Ijaya Palan,H.No. 39,48,F
+453,DEM0000453,4,Prakash Reddy Layout-,Suhani Raval,Husbands,Advika Gill,81,38,F
+454,DEM0000454,4,Prakash Reddy Layout-,Yahvi Menon,Fathers,Jackson Varghese,H.No. 89,44,M
+455,DEM0000455,4,Prakash Reddy Layout-,Saanvi Purohit,Husbands,Yagnesh Nori,79,40,F
+456,DEM0000456,5,Mahadevpur,Vasatika Dada,Husbands,Ekansh Raja,33/565,51,F
+457,DEM0000457,5,Mahadevpur,Adya Kothari,Husbands,Girik Rastogi,51/827,46,F
+458,DEM0000458,5,Mahadevpur,Irya Kamdar,Fathers,Qadim Gupta,33,54,M
+459,DEM0000459,5,Mahadevpur,Alka Jhaveri,Husbands,Samaksh Krish,52/11,40,F
+460,DEM0000460,5,Mahadevpur,Waida Ahuja,Fathers,Vasatika Prabhu,57/94,22,F
+461,DEM0000461,5,Mahadevpur,Qadim Vaidya,Husbands,Mitali Kapadia,20/86,74,F
+462,DEM0000462,5,Mahadevpur,Bachittar Thakkar,Fathers,Meera Ghosh,18,48,M
+463,DEM0000463,5,Mahadevpur,Diya Anand,Fathers,Shivansh Raghavan,15/59,42,M
+464,DEM0000464,5,Mahadevpur,Rachit Lall,Fathers,Amruta Sinha,55/27,49,M
+465,DEM0000465,5,Mahadevpur,Shivansh Saini,Fathers,Janya Rattan,H.No. 72,45,M
+466,DEM0000466,5,Mahadevpur,Veer Chaudhry,Husbands,Warinder Sankaran,32,51,F
+467,DEM0000467,5,Mahadevpur,Urvashi Andra,Fathers,Oviya Tata,885,44,M
+468,DEM0000468,5,Mahadevpur,Charita Krishna,Husbands,Mitali Chaudhary,20/347,41,F
+469,DEM0000469,5,Mahadevpur,Shivani Natt,Fathers,Jalsa Parsa,84/50,52,M
+470,DEM0000470,5,Mahadevpur,Jairaj Panchal,Fathers,Owen Mane,H.No. 58,50,M
+471,DEM0000471,5,Mahadevpur,Sanya Brar,Husbands,Bhavini Sheth,22/569,45,T
+472,DEM0000472,5,Mahadevpur,Ekbal Buch,Fathers,Hemal Kari,H.No. 54,59,M
+473,DEM0000473,5,Mahadevpur,Megha Madan,Husbands,Janani Verma,62,47,F
+474,DEM0000474,5,Mahadevpur,Arin Dass,Fathers,Zayan Buch,261,32,M
+475,DEM0000475,5,Mahadevpur,Devansh Solanki,Fathers,Atharv Ranganathan,11/49,59,M
+476,DEM0000476,5,Mahadevpur,Frado Ramakrishnan,Fathers,Veer Kota,47/228,32,M
+477,DEM0000477,5,Mahadevpur,Ayush Banerjee,Husbands,Eshana Soni,84,55,F
+478,DEM0000478,5,Mahadevpur,Krishna Zacharia,Fathers,Tanmayi Saran,84/57,38,M
+479,DEM0000479,5,Mahadevpur,Gaurav Sathe,Husbands,Jasmit Sachar,H.No. 24,42,F
+480,DEM0000480,5,Mahadevpur,Aadi Virk,Husbands,Hemangini Mangat,80,42,F
+481,DEM0000481,5,Mahadevpur,Vansha Mistry,Fathers,Qushi Master,30/85,75,M
+482,DEM0000482,5,Mahadevpur,Nisha Sarkar,Fathers,Zaid Gade,66/341,43,F
+483,DEM0000483,5,Mahadevpur,Wriddhish Varughese,Husbands,Bhavani Wali,H.No. 63,66,F
+484,DEM0000484,5,Mahadevpur,Qabil Deshpande,Husbands,Indrajit Shah,74/97,49,F
+485,DEM0000485,5,Mahadevpur,Ekani Bahl,Fathers,Chandran Warrior,H.No. 214,35,M
+486,DEM0000486,5,Mahadevpur,Jeremiah Sarma,Fathers,Viraj Chana,073,51,M
+487,DEM0000487,5,Mahadevpur,Osha Muni,Husbands,Kamya Sheth,05/120,50,F
+488,DEM0000488,5,Mahadevpur,Manya Bora,Husbands,Pratyush Handa,H.No. 60,42,F
+489,DEM0000489,5,Mahadevpur,Yuvraj Rajan,Fathers,Yug Bandi,718,44,M
+490,DEM0000490,5,Mahadevpur,Urvashi Ramachandran,Husbands,Ekantika Dutt,08/814,40,F
+491,DEM0000491,5,Mahadevpur,Chanchal Issac,Husbands,Charles Kamdar,H.No. 365,47,F
+492,DEM0000492,5,Mahadevpur,Oliver Majumdar,Fathers,Meghana Kibe,H.No. 097,59,M
+493,DEM0000493,5,Mahadevpur,Kamya Chakraborty,Fathers,Nakul Tata,H.No. 950,20,M
+494,DEM0000494,5,Mahadevpur,Ishani Dube,Fathers,Jeremiah Sura,585,43,M

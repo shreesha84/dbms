@@ -1,0 +1,67 @@
+{% extends 'base.html' %}
+{% block body %}
+<div class="page-header">
+  <div>
+    <div class="eyebrow">Step 6 &middot; Tamper-Evident History</div>
+    <h1>Audit Hash Chain Check</h1>
+    <p class="muted small mb-0">
+      Every <span class="mono">audit_log</span> row is linked to the previous row with a SHA-256 hash. One click detects any edited or removed history row.
+    </p>
+  </div>
+  <div class="btn-group">
+    <form method="post" action="/admin/audit/verify" class="mb-0">
+      <button class="btn" type="submit">Verify Audit Chain</button>
+    </form>
+    <a href="/dashboard" class="btn btn-quiet btn-sm">Back to Register</a>
+  </div>
+</div>
+
+{% if verification %}
+  {% if verification.valid %}
+    <div class="alert alert-success">
+      <span class="badge badge-green">Chain Valid</span>
+      &nbsp;{{ verification.reason }}
+    </div>
+  {% else %}
+    <div class="alert alert-danger">
+      <span class="badge badge-red">Tampering Detected</span>
+      &nbsp;{{ verification.reason }}
+    </div>
+  {% endif %}
+{% endif %}
+
+<section class="panel">
+  <div class="panel-header">
+    <h2 class="mb-0">Recent Audit Log Entries</h2>
+    <span class="mono small muted">{{ total_rows }} total rows (showing latest {{ rows | length }})</span>
+  </div>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Record</th>
+          <th>Transition</th>
+          <th>Changed By</th>
+          <th>Timestamp (UTC)</th>
+          <th>Row Hash</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for r in rows %}
+          <tr {% if verification and verification.broken_audit_id == r.audit_id %}style="background: var(--status-red-bg);"{% endif %}>
+            <td class="mono">#{{ r.audit_id }}</td>
+            <td class="mono">{{ r.table_name }}:{{ r.record_key }}</td>
+            <td class="mono small">{{ r.old_value or '—' }} &rarr; {{ r.new_value or '—' }}</td>
+            <td class="mono small">{{ r.changed_by }}</td>
+            <td class="mono small">{{ r.changed_at_iso }}</td>
+            <td class="mono small" title="{{ r.row_hash }}">{{ r.row_hash[:14] if r.row_hash else 'missing' }}&hellip;</td>
+          </tr>
+        {% else %}
+          <tr><td colspan="6" class="muted">No status transitions recorded in audit_log yet.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}

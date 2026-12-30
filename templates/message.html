@@ -1,10 +1,9 @@
 {% extends 'base.html' %}
 {% block body %}
-<div class="card shadow-sm" style="max-width: 42rem;">
-  <div class="card-body">
-    <h1 class="h4 mb-3">{{ title }}</h1>
-    <div class="alert alert-{{ category or 'info' }}">{{ message }}</div>
-    <a class="btn btn-primary" href="{{ back_url or '/dashboard' }}">{{ back_label or 'Back to dashboard' }}</a>
-  </div>
+<div class="panel" style="max-width: 42rem;">
+  <div class="eyebrow">Register Notice</div>
+  <h1>{{ title }}</h1>
+  <div class="alert alert-{{ category or 'info' }} mt-2">{{ message }}</div>
+  <a class="btn" href="{{ back_url or '/dashboard' }}">{{ back_label or 'Back to register' }}</a>
 </div>
 {% endblock %}
